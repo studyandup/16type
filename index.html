@@ -38,9 +38,12 @@
       .badge{font-size:11px;padding:5px 11px;border-radius:99px;background:#fff;color:#a090aa;border:1px solid #f0e6f6}
       .disclaim{margin-top:22px;text-align:center;font-size:11px;color:#b0a8ba;line-height:1.9}
       /* ---- 答题 ---- */
-      .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-      .back{background:none;border:none;color:#a090aa;font-size:13px;cursor:pointer;font-family:inherit;padding:6px 0}
-      .ver-tag{font-size:11px;color:#c2456e;background:#fff0f5;padding:4px 10px;border-radius:99px}
+      .topbar{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+      .back{background:#fff;border:1.5px solid #ffd0de;color:#c2456e;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;padding:10px 16px;border-radius:12px;box-shadow:0 3px 10px rgba(255,92,122,.12);transition:.15s;white-space:nowrap}
+      .back:active{transform:scale(.96);background:#fff5f8}
+      .back:disabled{opacity:.35;box-shadow:none;cursor:not-allowed}
+      .back.exit{margin-left:auto;border-color:#ece4f0;color:#9a8aa6;box-shadow:none}
+      .ver-tag{font-size:11px;color:#c2456e;background:#fff0f5;padding:5px 11px;border-radius:99px;font-weight:700;white-space:nowrap}
       .progress{height:5px;background:#ffe3ec;border-radius:99px;overflow:hidden;margin-bottom:24px}
       .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5c7a,#b892ff);border-radius:99px;transition:width .25s}
       .qnum{font-size:12px;color:#b0a0b8;margin-bottom:10px;font-weight:700;letter-spacing:2px}
@@ -86,7 +89,7 @@
       .card.know{background:#fff8fa;border:1px solid #f5e0ea;margin-top:14px}
       .card.know h3{font-size:13px;margin-bottom:10px;color:#c2456e}
       .card.know p{font-size:12.5px;line-height:1.8;color:#8a7a86;margin:6px 0}
-      .back.exit{margin-left:14px}
+      .back.exit{margin-left:auto;border-color:#ece4f0;color:#9a8aa6;box-shadow:none}
       .opt.chosen{border-color:#ff5c7a;background:#fff5f8;font-weight:700}
       .types-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
       .type-card{background:#faf7fc;border:1.5px solid #eee0f4;border-radius:14px;padding:13px 12px;cursor:pointer;text-align:left;font-family:inherit;transition:.15s}
@@ -139,8 +142,8 @@
         <!-- 答题 -->
         <div id="quiz" class="screen" hidden>
               <div class="topbar">
-                      <button class="back" id="prevbtn" onclick="prevQ()">← 上一题</button>
-                            <button class="back exit" onclick="location.reload()">退出</button>
+                      <button class="back" id="prevbtn" onclick="prevQ()">◀ 上一题</button>
+                            <button class="back exit" onclick="location.reload()">✕ 退出</button>
                                   <span class="ver-tag" id="vertag">速测版</span>
               </div>
                   <div class="progress"><i id="pbar"></i></div>
@@ -182,7 +185,7 @@
         <!-- 16型浏览 -->
         <div id="types" class="screen" hidden>
               <div class="topbar">
-                      <button class="back" onclick="location.reload()">← 返回首页</button>
+                      <button class="back" onclick="location.reload()">◀ 返回首页</button>
                             <span class="ver-tag">全部16型</span>
               </div>
                   <div class="card" style="padding:22px 18px">
