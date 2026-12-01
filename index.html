@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ff2e63">
+    <title>16型人格趣味测试 · 3分钟看看你是哪一型</title>
+    <meta property="og:title" content="16型人格趣味测试">
+    <meta property="og:description" content="28道趣味题，3分钟出结果，不收集任何个人信息。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
+    <!-- 16型人格趣味测试 · 原创题目 · 单文件无外部依赖 · 不收集任何个人信息 -->
+    <style>
+      *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+      html{-webkit-text-size-adjust:100%}
+      body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff7f2 0%,#ffecf0 55%,#f3ecff 100%);min-height:100vh;min-height:100dvh;color:#3a3a3a}
+      .wrap{max-width:520px;margin:0 auto;padding:30px 20px 52px}
+      .screen{animation:fade .45s ease}
+      [hidden]{display:none !important}
+      @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+      .card{background:#fff;border-radius:22px;padding:30px 24px;box-shadow:0 10px 30px rgba(255,92,122,.10)}
+      .hero{font-size:58px;text-align:center}
+      h1{font-size:27px;line-height:1.4;text-align:center;margin-top:8px;font-weight:800}
+      h1 .accent{background:linear-gradient(135deg,#ff5c7a,#b892ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .sub{margin-top:14px;color:#8a8a92;font-size:14px;line-height:1.9;text-align:center}
+      .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+      .badge{font-size:12px;padding:6px 12px;border-radius:999px;background:#fff;color:#c76b7e;border:1px solid #ffd9e1}
+      .btn{display:block;width:100%;border:none;border-radius:16px;padding:17px;font-size:17px;font-weight:700;cursor:pointer;margin-top:24px;font-family:inherit}
+      .btn-main{background:linear-gradient(135deg,#ff5c7a,#ff2e63);color:#fff;box-shadow:0 8px 20px rgba(255,46,99,.28)}
+      .btn-main:active{transform:scale(.97)}
+      .btn-ghost{background:#fff;color:#7c5cff;border:1.5px solid #e3dcff}
+      .disclaim{margin-top:24px;text-align:center;font-size:12px;color:#b8b7c0;line-height:1.9}
+      .progress{height:6px;background:#ffe3e9;border-radius:99px;overflow:hidden;margin:4px 0 26px}
+      .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5c7a,#ff2e63);border-radius:99px;transition:width .3s}
+      .qnum{font-size:13px;color:#b0afbd;margin-bottom:10px;font-weight:700;letter-spacing:2px}
+      .qtext{font-size:20px;line-height:1.6;font-weight:800}
+      .opts{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+      .opt{background:#fff;border:2px solid #ffe4ea;border-radius:16px;padding:18px 16px;font-size:16px;line-height:1.55;text-align:left;cursor:pointer;transition:.18s;color:#4a4a52;font-family:inherit}
+      .opt:active{transform:scale(.97);border-color:#ff5c7a;background:#fff5f7}
+      .rhead{border-radius:20px;padding:34px 20px 30px;color:#fff;text-align:center}
+      .g-NT .rhead{background:linear-gradient(140deg,#7c5cff,#b892ff)}
+      .g-NF .rhead{background:linear-gradient(140deg,#0aa77d,#7bd8be)}
+      .g-SJ .rhead{background:linear-gradient(140deg,#2f7cff,#8ab8ff)}
+      .g-SP .rhead{background:linear-gradient(140deg,#ff9f1c,#ffd08a)}
+      .rtype{font-size:16px;font-weight:800;letter-spacing:6px;opacity:.92}
+      .rname{font-size:36px;font-weight:800;margin-top:8px}
+      .rtype-sub{margin-top:10px;font-size:13px;opacity:.85}
+      .rdesc{margin-top:22px;line-height:1.95;font-size:15.5px;color:#4a4a52}
+      .sect{margin-top:22px}
+      .sect h3{font-size:14px;letter-spacing:2px;margin-bottom:10px;font-weight:800}
+      .g-NT .sect h3{color:#7c5cff}.g-NF .sect h3{color:#0aa77d}.g-SJ .sect h3{color:#2f7cff}.g-SP .sect h3{color:#ff9f1c}
+      .sect ul{list-style:none}
+      .sect li{font-size:15px;line-height:1.8;padding:5px 0 5px 24px;position:relative;color:#4a4a52}
+      .sect li::before{content:'✦';position:absolute;left:2px;top:5px;font-size:12px}
+      .g-NT .sect li::before{color:#b892ff}.g-NF .sect li::before{color:#7bd8be}.g-SJ .sect li::before{color:#8ab8ff}.g-SP .sect li::before{color:#ffc37a}
+      .job{margin-top:12px;font-size:15px;line-height:1.8;color:#4a4a52;background:#faf9ff;border-radius:12px;padding:12px 16px}
+      .quote{margin-top:24px;border-radius:14px;padding:18px 20px;font-size:16px;line-height:1.9;font-weight:700}
+      .g-NT .quote{background:linear-gradient(135deg,#f4f0ff,#efeaff);color:#5a41c9;border-left:4px solid #b892ff}
+      .g-NF .quote{background:linear-gradient(135deg,#eafaf5,#e2f6f0);color:#0c7d5f;border-left:4px solid #7bd8be}
+      .g-SJ .quote{background:linear-gradient(135deg,#eef4ff,#e8f1ff);color:#2757c9;border-left:4px solid #8ab8ff}
+      .g-SP .quote{background:linear-gradient(135deg,#fff6e8,#fff2dd);color:#b06a00;border-left:4px solid #ffc37a}
+      .bars{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+      .bar-row{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#8a8a92}
+      .bar-track{flex:1;height:9px;background:#f0edf6;border-radius:99px;overflow:hidden}
+      .bar-fill{height:100%;border-radius:99px}
+      .g-NT .bar-fill{background:linear-gradient(90deg,#7c5cff,#b892ff)}
+      .g-NF .bar-fill{background:linear-gradient(90deg,#0aa77d,#7bd8be)}
+      .g-SJ .bar-fill{background:linear-gradient(90deg,#2f7cff,#8ab8ff)}
+      .g-SP .bar-fill{background:linear-gradient(90deg,#ff9f1c,#ffd08a)}
+      .pct{width:38px;text-align:right;color:#4a4a52}
+      .btnrow{display:flex;gap:12px}
+      .btnrow .btn{margin-top:18px}
+      .btnrow .btn:last-child{margin-left:0}
+      #toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#3a3a3a;color:#fff;font-size:14px;padding:11px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:9}
+      </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+        <!-- 首页 -->
+        <div id="landing" class="screen">
+              <div class="card">
+                      <div class="hero">🎈</div>
+                            <h1>你是<span class="accent">哪种人格</span>？</h1>
+                                  <p class="sub">28 道趣味情景题<br>看看你在「能量方向 / 信息获取 / 决策方式 / 生活态度」<br>四个维度上更偏向哪一边</p>
+                                        <div class="badges">
+                                                  <span class="badge">🕒 约 3 分钟</span>
+                                                          <span class="badge">🔒 不收集任何信息</span>
+                                                                  <span class="badge">🎈 结果仅供娱乐</span>
+                                        </div>
+                                              <button class="btn btn-main" onclick="start()">开始测试 ✨</button>
+              </div>
+                  <p class="disclaim">本测试为原创趣味测试，基于人格类型理论改编。<br>不构成任何心理评估建议，结果仅供娱乐参考。</p>
+        </div>
+
+        <!-- 答题 -->
+        <div id="quiz" class="screen" hidden>
+              <div class="progress"><i id="pbar"></i></div>
+                  <div class="card">
+                          <div class="qnum" id="qnum"></div>
+                                <div class="qtext" id="qtext"></div>
+                                      <div class="opts" id="opts"></div>
+                  </div>
+                      <p class="disclaim">凭第一直觉选，别想太久 ✿</p>
+        </div>
+
+        <!-- 结果 -->
+        <div id="result" class="screen g-NT" hidden>
+              <div class="card">
+                      <div class="rhead">
+                                <div class="rtype" id="rtype"></div>
+                                        <div class="rname" id="rname"></div>
+                                                <div class="rtype-sub">你的 16 型人格代号</div>
+                      </div>
+                            <p class="rdesc" id="rdesc"></p>
+                                  <div class="sect"><h3>✦ 天赋点</h3><ul id="rgood"></ul></div>
+                                        <div class="sect"><h3>✧ 容易踩的坑</h3><ul id="rbad"></ul></div>
+                                              <div class="sect"><h3>→ 适合的方向</h3><div class="job" id="rjob"></div></div>
+                                                    <div class="sect"><h3>📊 四个维度的倾向</h3><div class="bars" id="rbars"></div></div>
+                                                          <div class="quote" id="rquote"></div>
+                                                                <div class="btnrow">
+                                                                          <button class="btn btn-main" onclick="copyRes()">复制结果文案 📋</button>
+                                                                                  <button class="btn btn-ghost" onclick="location.reload()">重新测试 ↺</button>
+                                                                </div>
+              </div>
+                  <p class="disclaim">截图发给朋友，让TA也测测你说的对不对～<br>原创趣味测试 · 结果仅供娱乐参考</p>
+        </div>
+
+    </div>
+    <div id="toast" hidden>已复制，去发给朋友吧 ✿</div>
+
+    <script>
+      var PAIR={E:'I',I:'E',S:'N',N:'S',T:'F',F:'T',J:'P',P:'J'};
+      var AXES=[['E','I'],['S','N'],['T','F'],['J','P']];
+
+      var Q=[
+        {t:'连续忙了一周，周五晚上你更想：',a:'约朋友出去吃一顿，热闹一下',b:'回家点外卖瘫着，谁也别找我',w:'E'},
+        {t:'读书的时候，你更容易记住：',a:'具体的情节和事实',b:'这本书引发的联想和感悟',w:'S'},
+        {t:'朋友找你吐槽工作，你的第一反应：',a:'帮TA分析问题出在哪、该怎么办',b:'先共情一句「这也太气人了吧」',w:'T'},
+        {t:'出去旅行之前，你会：',a:'做攻略排日程，最好精确到时间段',b:'订好来回票就出发，边走边看',w:'J'},
+        {t:'在一个全是陌生人的聚会上，你通常：',a:'主动搭话，很快认识新朋友',b:'找个熟人或角落，等人来找我',w:'E'},
+        {t:'拼装家具的时候，你会：',a:'严格照着说明书一步步来',b:'先凭感觉拼，卡住了再看说明',w:'S'},
+        {t:'看到「帮别人做选择」的求助帖，你更看重：',a:'帮TA把利弊讲清楚',b:'先问TA心里其实更想要什么',w:'T'},
+        {t:'你的桌面和文件夹：',a:'分类整齐，用完就归位',b:'随手堆着，但我知道东西在哪',w:'J'},
+        {t:'电梯里遇到不太熟的同事，你会：',a:'主动聊两句最近的事',b:'低头看手机，希望快点到楼层',w:'E'},
+        {t:'朋友描述一道你没吃过的菜，你更想知道：',a:'具体什么味道、什么口感',b:'那种感觉像什么、让你想到什么',w:'S'},
+        {t:'「对的话」和「让人舒服的话」冲突时，你：',a:'宁可直说，对TA才是真的有用',b:'说话方式很重要，伤人就不对了',w:'T'},
+        {t:'面对 deadline，你更常见的状态是：',a:'提前几天做完才安心',b:'临近了才爆发小宇宙',w:'J'},
+        {t:'在外面打了一天交道，回到家你的电量：',a:'还行，聊得开心反而更有精神',b:'快没了，必须独处才能回血',w:'E'},
+        {t:'你更欣赏的人是：',a:'脚踏实地、把现实问题处理得漂亮的人',b:'脑洞很大、总能想到新可能的人',w:'S'},
+        {t:'评价一部电影时你更常说：',a:'「剧情逻辑有硬伤」',b:'「那个片段真的把我看哭了」',w:'T'},
+        {t:'计划被临时改动，你：',a:'心里很不爽，得重新排一遍',b:'无所谓，随机应变挺好的',w:'J'},
+        {t:'更让你舒服的周末是：',a:'组局：爬山、桌游、逛街，人多才好玩',b:'一两个人待着，或者自己待着',w:'E'},
+        {t:'做新项目时你更相信：',a:'已经被验证过的老方法',b:'还没人试过的新思路',w:'S'},
+        {t:'团队里有人拖后腿，你更想：',a:'直接指出问题和标准',b:'先想想TA是不是遇到了什么困难',w:'T'},
+        {t:'关于「人生规划」：',a:'有阶段目标，按计划一步步推进',b:'走一步看一步，变化才有意思',w:'J'},
+        {t:'语音电话打进来，你的第一反应：',a:'直接接，边聊边想说什么',b:'犹豫要不要转文字，想清楚再回',w:'E'},
+        {t:'你记路的方式是：',a:'记具体的地标和路口',b:'记大概方向，「感觉就在这边」',w:'S'},
+        {t:'做重大决定时，你更依赖：',a:'列个清单，把利弊算清楚',b:'凭感觉：对不对、心里舒不舒服',w:'T'},
+        {t:'你的购物方式是：',a:'列好清单，直奔目标',b:'随便逛逛，看到喜欢的再说',w:'J'},
+        {t:'如果三天假期完全独处，你会：',a:'有点难受，总想找人说说话',b:'太爽了，已经想好了要做的事',w:'E'},
+        {t:'别人说「明天下雨」，你接着想到：',a:'要带伞、户外的计划得改',b:'雨天的氛围，适合干点什么',w:'S'},
+        {t:'夸奖别人这件事，对你来说：',a:'得有事实依据，不然像客套',b:'让人开心本身就是意义',w:'T'},
+        {t:'如果明天突然不用上班，今晚你会：',a:'把明天安排好才踏实',b:'睡前再说，明天随机发挥',w:'J'}
+        ];
+
+      var R={
+        INTJ:{g:'NT',name:'长线玩家',desc:'你脑子里永远有一张别人看不见的地图。别人在纠结眼前的得失，你已经在想三年后的事。话不多，但每一句都有分量。',good:['看问题一眼到底，直击本质','目标感极强，认定了就很难被带偏','学习能力的深度深不见底'],bad:['觉得「解释很累」，常常错过被理解的机会','对低效零容忍，团队里容易显得冷'],job:'战略规划、产品架构、研究分析、技术研发',quote:'你不用向所有人解释你的地图——等它建好，他们会自己看懂。'},
+        INTP:{g:'NT',name:'拆解大师',desc:'你对世界永远有一万个「为什么」。别人眼里的结论，在你这里只是待验证的假设。你不太在意面子，你在意的是「这个逻辑到底对不对」。',good:['再复杂的规则到你手里都会变简单','总能发现别人忽略的漏洞','有一套自成一体的知识体系'],bad:['想得太多、开始得太慢，好点子容易胎死腹中','对事不对人的讨论，常被误会成针对'],job:'研究分析、算法技术、法律、内容创作',quote:'世界因为你的「为什么」，少了一点糊涂。'},
+        ENTJ:{g:'NT',name:'开路的人',desc:'你天生就知道要去哪，顺便还想带上所有人。效率是你的审美，目标是你的氧气。别人还在开会讨论，你已经在做了。',good:['混乱里几秒出方案，天生指挥官','抗压能力强大到离谱','推动力强：你说会发生的事总会发生'],bad:['赶进度时容易忽略别人的情绪油耗','赢的欲望太强，合作容易被你跑成竞速'],job:'管理、创业、投资、项目操盘',quote:'你要的从来不是被喜欢，而是把事做成——而你通常两样都能拿到。'},
+        ENTP:{g:'NT',name:'辩论鬼才',desc:'你的大脑是一台永动的观点生成器。规则在你眼里是用来优化的，常规是用来打破的。有你在的讨论，永远火花四溅。',good:['三秒拆掉一个看似完美的方案','脑洞和逻辑同时在线','什么话题都能接，还接得漂亮'],bad:['想法多落地少，项目常常只开了头','「就事论事」的抬杠常被误会成攻击'],job:'创意策划、市场营销、产品经理、内容创作',quote:'你最怕无聊，而世界刚好最不缺能被你玩出花的东西。'},
+        INFJ:{g:'NF',name:'深夜灯塔',desc:'你安静，但没人能从你眼前糊弄过去。你总能看见别人藏起来的情绪，然后默默记在心里。你以为你在观察世界，其实世界一直在等你开口。',good:['对人心有近乎精准的直觉','认定的事会温柔而固执地坚持到底','文字有一种击中人心的力量'],bad:['太会共情，把别人的情绪也背在自己身上','理想主义，容易被现实硌到心'],job:'心理教育、写作、用户研究、内容策划',quote:'你看穿了多少人，就温柔了多少次。'},
+        INFP:{g:'NF',name:'内心小剧场',desc:'你的一句话能在心里演完一整部剧。别人看到的是日常，你看到的是故事。你看起来随和，其实心里有一套谁也搬不动的原则。',good:['共情能力天花板','创造力藏都藏不住','对「真」有洁癖，也因此写得出动人的东西'],bad:['内耗大户：事还没发生，情绪先演了八遍','容易拖延——不是懒，是完美主义在较劲'],job:'写作、设计、心理、公益、内容创作',quote:'你的敏感不是毛病，是你还没定价的天赋。'},
+        ENFJ:{g:'NF',name:'人间小太阳',desc:'你一出现，气氛就会被点亮。你能记住每个人的喜好，也能把散落的人拧成一股绳。大家都说你「靠谱又温暖」，但很少人问你需要什么。',good:['天生的组织者和粘合剂','会带人也会哄人，一学就会','使命感能感染一屋子人'],bad:['把「大家好不好」排在「我好不好」前面','不好意思拒绝，容易被消耗'],job:'教育培训、HR、团队管理、主持主播',quote:'你温暖过的人会记住你很多年——但也请先温暖自己。'},
+        ENFP:{g:'NF',name:'灵感永动机',desc:'你的世界里没有「无聊」这个词。上周的爱好和本周的梦想可以是两个方向，但每一个你都玩得很认真。快乐会传染，说的就是你。',good:['感染力强，冷场三秒变热','跨界连接能力一流','对新鲜事物的雷达从不休息'],bad:['热情来得快走得也快，烂尾不少','计划表对你来说更像装饰品'],job:'创意、市场、新媒体、活动策划、自由职业',quote:'你不需要活成日程表，你就是行程本身。'},
+        ISTJ:{g:'SJ',name:'靠谱本谱',desc:'「说到做到」这四个字，你是刻在骨子里的。你不爱吹牛，交出来的东西永远比说出去的多。别人喊口号的时候，你在默默对清单。',good:['责任心长在身体里','细节控：别人漏的，你都接得住','是所有人心里「最后能托付」的那个人'],bad:['太按规矩来，容易被突发变化打乱','不爱表功，功劳常被嗓门大的人拿走'],job:'财务审计、工程质控、行政管理、公务员',quote:'世界会奖励会喊的人，但真正运转起来，靠的是你。'},
+        ISFJ:{g:'SJ',name:'温柔的后盾',desc:'你把身边每个人的喜好都悄悄记在心里。你不怎么说「我为你做了什么」，但所有人都离不开你做的一切。你是那种一消失三天就会被发现的人。',good:['记忆里装满了别人的重要日子','执行力温柔又坚定','把「照顾人」做成了专业'],bad:['付出不吭声，委屈攒到爆','害怕变动，习惯硬扛也不说'],job:'教育、医护、行政人事、客户服务',quote:'你的好像空气，谁都离不开——但记得也给自己留一口。'},
+        ESTJ:{g:'SJ',name:'秩序担当',desc:'有你在的地方就有规矩。混乱是你的敌人，效率是你的朋友。你未必是嗓门最大的，但一定是把事情推到终点的那个人。',good:['组织力强：再乱的摊子都能理顺','标准明确，赏罚分明','说到做到，也一定查到'],bad:['太追求「正确」，新做法容易被否掉','催进度时容易让人压力拉满'],job:'运营管理、供应链、项目管理、公共事务',quote:'平时有人嫌你严，出了事都想变成你。'},
+        ESFJ:{g:'SJ',name:'气氛组组长',desc:'聚会没了你就不叫聚会。你能同时照顾到每个人的情绪，也能让场子永远不冷。你的朋友圈总是热热闹闹，而你自己就是那个中心。',good:['读空气大师：谁不自在你第一个发现','张罗能力一流','人情账户存得满满的'],bad:['太在意别人怎么看，容易委屈自己','不好意思批评人，问题攒到变大'],job:'用户运营、公关活动、销售、社区运营',quote:'你把温度给了全场，也记得给自己留一杯热的。'},
+        ISTP:{g:'SP',name:'沉默的手艺人',desc:'你话不多，但手比嘴快。东西坏了大家都找你，因为你说「能修」就真的能修。你对世界的好奇，都藏在动手的过程里。',good:['动手能力强：想到就能做到','危机时刻异常冷静','一个人也能把活干漂亮'],bad:['懒得解释，常被误会「不好合作」','对没兴趣的事，容易直接摆烂'],job:'技术工程、硬件维修、运动、驾驶操控',quote:'会说的人很多，能把事修好的人只有一个——就是你。'},
+        ISFP:{g:'SP',name:'安静的艺术家',desc:'你的审美是长在身上的。你不喜欢争，但有自己的坚持；你话不多，但你随手记录的生活都很好看。',good:['审美雷达精准','温柔但有原则，谁也别想让你妥协','临场手感极好'],bad:['太随缘，容易错过主动争取的机会','回避冲突，情绪自己默默消化'],job:'设计、摄影、穿搭美妆、手作、内容',quote:'你不必大声，你的作品会替你说话。'},
+        ESTP:{g:'SP',name:'行动派玩家',desc:'别人还在评估风险，你已经试完回来了。你的自信来自真实反馈，你的快乐来自当场解决问题。会议室里你最坐不住，现场你如鱼得水。',good:['反应速度一流，救火小能手','谈判和社交拿捏得死死的','永远有办法'],bad:['太急于动手，偶尔跳过关键细节','耐不住「熬」，长线项目要配个靠谱队友'],job:'销售、创业、危机公关、运动、市场',quote:'规则是给不敢试的人写的——这话你心里想想就好。'},
+        ESFP:{g:'SP',name:'现场之王',desc:'你的存在就是气氛本身。谁能把无聊的日子过成节目？你。朋友最多的群、最热闹的局，通常都有你。',good:['表现力和感染力双满','活在当下，快乐浓度高','自来熟，人缘是硬通货'],bad:['快乐优先，deadline 容易被忽视','被批评时玻璃心一秒上线'],job:'主播表演、活动执行、销售、旅游',quote:'记得把最好的那场演出，留一场给自己。'}
+        };
+
+      var idx=0;
+      var score={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+
+      function $(id){return document.getElementById(id);}
+      function show(s){['landing','quiz','result'].forEach(function(x){$(x).hidden=(x!==s);});window.scrollTo(0,0);}
+      function start(){idx=0;Object.keys(score).forEach(function(k){score[k]=0;});renderQ();show('quiz');}
+      function renderQ(){
+          var q=Q[idx];
+          $('qnum').textContent='第 '+(idx+1)+' / '+Q.length+' 题';
+          $('pbar').style.width=((idx+1)/Q.length*100)+'%';
+          $('qtext').textContent=q.t;
+          var box=$('opts');box.innerHTML='';
+          [[q.a,q.w],[q.b,PAIR[q.w]]].forEach(function(p){
+                var b=document.createElement('button');
+                b.type='button';b.className='opt';b.textContent=p[0];
+                b.onclick=function(){answer(p[1]);};
+                box.appendChild(b);
+              });
+      }
+      function answer(l){
+          score[l]++;idx++;
+          if(idx>=Q.length){renderResult();}else{renderQ();}
+      }
+      function calcType(){return AXES.map(function(pr){return score[pr[0]]>score[pr[1]]?pr[0]:pr[1];}).join('');}
+      function renderResult(){
+          var type=calcType();var r=R[type];
+          var wrap=$('result');wrap.className='screen g-'+r.g;
+          $('rtype').textContent=type;
+          $('rname').textContent=r.name;
+          $('rdesc').textContent=r.desc;
+          var g=$('rgood');g.innerHTML='';
+          r.good.forEach(function(x){var li=document.createElement('li');li.textContent=x;g.appendChild(li);});
+          var bd=$('rbad');bd.innerHTML='';
+          r.bad.forEach(function(x){var li=document.createElement('li');li.textContent=x;bd.appendChild(li);});
+          $('rjob').textContent=r.job;
+          $('rquote').textContent='「'+r.quote+'」';
+          var bars=$('rbars');bars.innerHTML='';
+          AXES.forEach(function(pr){
+                var a=pr[0],b=pr[1];
+                var win=score[a]>score[b]?a:b;
+                var pct=Math.round(Math.max(score[a],score[b])/Q.length*4*100);
+                var row=document.createElement('div');row.className='bar-row';
+                row.innerHTML='<span>'+win+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+pct+'%"></span></span><span class="pct">'+pct+'%</span>';
+                bars.appendChild(row);
+              });
+          show('result');
+      }
+      function copyRes(){
+          var type=calcType();var r=R[type];
+          var txt='【16型人格趣味测试】\n我是 '+type+'「'+r.name+'」\n✦「'+r.quote+'」\n天赋：'+r.good.join('、')+'\n28道趣味题 · 3分钟出结果 · 不收集任何信息，你也来测测吧！';
+          function done(){var t=$('toast');t.hidden=false;setTimeout(function(){t.hidden=true;},2200);}
+          if(navigator.clipboard&&navigator.clipboard.writeText){
+                navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});
+              }else{fallback();}
+          function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+      }
+      </script>
+  </body>
+</html>
+
