@@ -83,6 +83,11 @@
       #toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#3a3a4e;color:#fff;font-size:13.5px;padding:11px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9}
       .weak-tip{margin-top:14px;font-size:12.5px;color:#8a7a86;background:#fff8fa;border:1px solid var(--cBd);border-radius:12px;padding:10px 14px;line-height:1.7}
       .browse-link{display:block;width:100%;background:#fff;border:1.5px dashed #e8d5f0;border-radius:16px;padding:14px;font-size:14px;color:#8a6a9e;cursor:pointer;font-family:inherit;margin-top:12px;text-align:center}
+      .card.know{background:#fff8fa;border:1px solid #f5e0ea;margin-top:14px}
+      .card.know h3{font-size:13px;margin-bottom:10px;color:#c2456e}
+      .card.know p{font-size:12.5px;line-height:1.8;color:#8a7a86;margin:6px 0}
+      .back.exit{margin-left:14px}
+      .opt.chosen{border-color:#ff5c7a;background:#fff5f8;font-weight:700}
       .types-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
       .type-card{background:#faf7fc;border:1.5px solid #eee0f4;border-radius:14px;padding:13px 12px;cursor:pointer;text-align:left;font-family:inherit;transition:.15s}
       .type-card:active{transform:scale(.96);border-color:var(--cBd,#b892ff)}
@@ -122,14 +127,21 @@
                                                     <span class="badge">📱 移动端适配</span>
                                                           <span class="badge">📊 本地计算</span>
                                       </div>
-                                          <p class="disclaim">原创趣味测评工具 · 结果仅供自我探索参考<br>不构成任何心理评估或医学建议</p>
+                                          <div class="card know">
+                                                  <h3>📋 测试须知</h3>
+                                                        <p>凭第一直觉、按真实做法选择 —— 选你实际的样子，而非“期望”或“应该”的样子；选项没有对错好坏之分</p>
+                                                              <p>人格类型没有好坏优劣 —— 每种类型都有自己同样的宝贵天赋、优势与贡献</p>
+                                                                    <p>结果仅供自我认知参考 —— 这份结果反映的是你当下的性格倾向，会随着成长、阶段而变化</p>
+                                          </div>
+                                              <p class="disclaim">原创趣味测评工具 · 结果仅供自我探索参考<br>不构成任何心理评估或医学建议</p>
         </div>
 
         <!-- 答题 -->
         <div id="quiz" class="screen" hidden>
               <div class="topbar">
-                      <button class="back" onclick="location.reload()">← 退出</button>
-                            <span class="ver-tag" id="vertag">速测版</span>
+                      <button class="back" id="prevbtn" onclick="prevQ()">← 上一题</button>
+                            <button class="back exit" onclick="location.reload()">退出</button>
+                                  <span class="ver-tag" id="vertag">速测版</span>
               </div>
                   <div class="progress"><i id="pbar"></i></div>
                       <div class="card">
@@ -431,19 +443,19 @@
       }
 
       /* ============ 逻辑 ============ */
-      var mode='quick', idx=0, score={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0}, QLIST=[];
+      var mode='quick', idx=0, score={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0}, QLIST=[], answers={};
 
       function $(id){return document.getElementById(id);}
       function show(s){['landing','quiz','result','types'].forEach(function(x){$(x).hidden=(x!==s);});window.scrollTo(0,0);}
 
-      /* 标准版93题：31种子题 + 31镜像题 + 31定向补题 = 93。
-         维度配比：EI=24(12E+12I) SN=24 TF=24 JP=21(11J+10P)，结构对齐官方 Form M。 */
+      /* 标准版93题：流传版题库（全网通行的MBTI-M中文版） */
       function buildStd(){return Q_STD;}
 
       function start(m){
          mode=m;
          QLIST = (m==='std') ? buildStd() : Q_QUICK;
          idx=0;
+         answers={};
          Object.keys(score).forEach(function(k){score[k]=0;});
          $('vertag').textContent = (m==='std'?'标准版 · 93题':'速测版 · 28题');
          renderQ(); show('quiz');
@@ -454,12 +466,27 @@
          $('pbar').style.width=((idx+1)/QLIST.length*100)+'%';
          $('qtext').textContent=q.t;
          var box=$('opts');box.innerHTML='';
+         $('prevbtn').disabled=(idx===0);
+         var chose=answers[idx];
          [[q.a,q.w],[q.b,PAIR[q.w]]].forEach(function(p){
              var b=document.createElement('button');
-             b.type='button';b.className='opt';b.textContent=p[0];
-             b.onclick=function(){score[p[1]]++;idx++;if(idx>=QLIST.length){renderResult();}else{renderQ();}};
+             b.type='button';
+             b.className='opt'+(chose===p[1]?' chosen':'');
+             b.textContent=p[0]+(chose===p[1]?' ✓ 已选':'');
+             b.onclick=function(){
+                  if(chose){ score[chose]--; }      /* 重选：撤销旧答案 */
+                  answers[idx]=p[1];
+                  score[p[1]]++;
+                  idx++;
+                  if(idx>=QLIST.length){renderResult();}else{renderQ();}
+                 };
              box.appendChild(b);
             });
+      }
+      function prevQ(){
+         if(idx<=0) return;
+         idx--;
+         renderQ();
       }
       /* 平票处理（参考 ciallo-ti 规则）：打平时不武断贴标签，用「轻微倾向」x 标
          并在维度条与提示中说明。x 表示该维度无显著偏好。 */
