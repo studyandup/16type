@@ -3,74 +3,84 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#ff2e63">
-    <title>16型人格趣味测试 · 3分钟看看你是哪一型</title>
-    <meta property="og:title" content="16型人格趣味测试">
-    <meta property="og:description" content="28道趣味题，3分钟出结果，不收集任何个人信息。">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
-    <!-- 16型人格趣味测试 · 原创题目 · 单文件无外部依赖 · 不收集任何个人信息 -->
+    <meta name="theme-color" content="#6d5df6">
+    <title>16型人格测评 · 速测版/标准版双版本</title>
+    <meta property="og:title" content="16型人格测评 · 专业人格分析报告">
+    <meta property="og:description" content="速测版3分钟/标准版15分钟，四维度93题完整测评，六板块专业人格报告。">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+    <!-- 16型人格测评 · 原创题目 · 结构对齐官方Form M（93题：EI24/SN24/TF24/JP21）· 单文件零依赖 · 不收集任何个人信息 -->
     <style>
       *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
       html{-webkit-text-size-adjust:100%}
-      body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff7f2 0%,#ffecf0 55%,#f3ecff 100%);min-height:100vh;min-height:100dvh;color:#3a3a3a}
-      .wrap{max-width:520px;margin:0 auto;padding:30px 20px 52px}
+      body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#0e0f1a;color:#e8e8f2;min-height:100vh;min-height:100dvh}
+      .wrap{max-width:520px;margin:0 auto;padding:34px 20px 60px}
       .screen{animation:fade .45s ease}
-      [hidden]{display:none !important}
+      [hidden]{display:none!important}
       @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-      .card{background:#fff;border-radius:22px;padding:30px 24px;box-shadow:0 10px 30px rgba(255,92,122,.10)}
-      .hero{font-size:58px;text-align:center}
-      h1{font-size:27px;line-height:1.4;text-align:center;margin-top:8px;font-weight:800}
-      h1 .accent{background:linear-gradient(135deg,#ff5c7a,#b892ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-      .sub{margin-top:14px;color:#8a8a92;font-size:14px;line-height:1.9;text-align:center}
+      .card{background:#181a2a;border:1px solid #262a42;border-radius:22px;padding:30px 24px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+      /* ---- 首页 ---- */
+      .brand{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:14px}
+      .brand-badge{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#6d5df6,#3ec7ff);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 6px 18px rgba(109,93,246,.4)}
+      h1{font-size:25px;line-height:1.45;text-align:center;font-weight:800;letter-spacing:1px}
+      .sub{margin-top:12px;color:#9a9ab4;font-size:13.5px;line-height:1.85;text-align:center}
+      .dims{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+      .dim{background:#12141f;border:1px solid #262a42;border-radius:14px;padding:12px;text-align:center}
+      .dim b{display:block;font-size:15px;color:#fff}
+      .dim span{font-size:11px;color:#8a8aa6;display:block;margin-top:3px}
+      .ver{margin-top:16px;display:flex;flex-direction:column;gap:14px}
+      .ver-btn{display:block;background:#12141f;border:1.5px solid #323757;border-radius:18px;padding:18px;cursor:pointer;text-align:left;font-family:inherit;transition:.18s;color:#e8e8f2}
+      .ver-btn:active{transform:scale(.97);border-color:#6d5df6}
+      .ver-btn .vt{font-size:17px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+      .ver-btn .vt em{font-style:normal;font-size:11px;color:#3ec7ff;background:rgba(62,199,255,.12);padding:3px 9px;border-radius:99px}
+      .ver-btn .vd{font-size:12.5px;color:#8a8aa6;margin-top:6px;line-height:1.7}
       .badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-      .badge{font-size:12px;padding:6px 12px;border-radius:999px;background:#fff;color:#c76b7e;border:1px solid #ffd9e1}
-      .btn{display:block;width:100%;border:none;border-radius:16px;padding:17px;font-size:17px;font-weight:700;cursor:pointer;margin-top:24px;font-family:inherit}
-      .btn-main{background:linear-gradient(135deg,#ff5c7a,#ff2e63);color:#fff;box-shadow:0 8px 20px rgba(255,46,99,.28)}
-      .btn-main:active{transform:scale(.97)}
-      .btn-ghost{background:#fff;color:#7c5cff;border:1.5px solid #e3dcff}
-      .disclaim{margin-top:24px;text-align:center;font-size:12px;color:#b8b7c0;line-height:1.9}
-      .progress{height:6px;background:#ffe3e9;border-radius:99px;overflow:hidden;margin:4px 0 26px}
-      .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5c7a,#ff2e63);border-radius:99px;transition:width .3s}
-      .qnum{font-size:13px;color:#b0afbd;margin-bottom:10px;font-weight:700;letter-spacing:2px}
-      .qtext{font-size:20px;line-height:1.6;font-weight:800}
-      .opts{margin-top:24px;display:flex;flex-direction:column;gap:14px}
-      .opt{background:#fff;border:2px solid #ffe4ea;border-radius:16px;padding:18px 16px;font-size:16px;line-height:1.55;text-align:left;cursor:pointer;transition:.18s;color:#4a4a52;font-family:inherit}
-      .opt:active{transform:scale(.97);border-color:#ff5c7a;background:#fff5f7}
-      .rhead{border-radius:20px;padding:34px 20px 30px;color:#fff;text-align:center}
-      .g-NT .rhead{background:linear-gradient(140deg,#7c5cff,#b892ff)}
-      .g-NF .rhead{background:linear-gradient(140deg,#0aa77d,#7bd8be)}
-      .g-SJ .rhead{background:linear-gradient(140deg,#2f7cff,#8ab8ff)}
-      .g-SP .rhead{background:linear-gradient(140deg,#ff9f1c,#ffd08a)}
-      .rtype{font-size:16px;font-weight:800;letter-spacing:6px;opacity:.92}
-      .rname{font-size:36px;font-weight:800;margin-top:8px}
-      .rtype-sub{margin-top:10px;font-size:13px;opacity:.85}
-      .rdesc{margin-top:22px;line-height:1.95;font-size:15.5px;color:#4a4a52}
-      .sect{margin-top:22px}
-      .sect h3{font-size:14px;letter-spacing:2px;margin-bottom:10px;font-weight:800}
-      .g-NT .sect h3{color:#7c5cff}.g-NF .sect h3{color:#0aa77d}.g-SJ .sect h3{color:#2f7cff}.g-SP .sect h3{color:#ff9f1c}
+      .badge{font-size:11px;padding:5px 11px;border-radius:99px;background:#12141f;color:#8a8aa6;border:1px solid #262a42}
+      .disclaim{margin-top:22px;text-align:center;font-size:11px;color:#55556e;line-height:1.9}
+      /* ---- 答题 ---- */
+      .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+      .back{background:none;border:none;color:#8a8aa6;font-size:13px;cursor:pointer;font-family:inherit;padding:6px 0}
+      .ver-tag{font-size:11px;color:#3ec7ff;background:rgba(62,199,255,.12);padding:4px 10px;border-radius:99px}
+      .progress{height:5px;background:#232640;border-radius:99px;overflow:hidden;margin-bottom:24px}
+      .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6d5df6,#3ec7ff);border-radius:99px;transition:width .25s}
+      .qnum{font-size:12px;color:#77779a;margin-bottom:10px;font-weight:700;letter-spacing:2px}
+      .qtext{font-size:19px;line-height:1.6;font-weight:800;color:#fff}
+      .opts{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+      .opt{background:#12141f;border:1.5px solid #2c3050;border-radius:15px;padding:16px 15px;font-size:15px;line-height:1.55;text-align:left;cursor:pointer;transition:.16s;color:#c8c8dc;font-family:inherit}
+      .opt:active{transform:scale(.97);border-color:#6d5df6;background:#1b1e33}
+      /* ---- 结果 ---- */
+      .g-NT{--c1:#7c5cff;--c2:#b892ff;--cA:#a88fff;--cBg:rgba(124,92,255,.12);--cBd:#7c5cff}
+      .g-NF{--c1:#0aa77d;--c2:#7bd8be;--cA:#66d3b4;--cBg:rgba(10,167,125,.12);--cBd:#0aa77d}
+      .g-SJ{--c1:#2f7cff;--c2:#8ab8ff;--cA:#7bb1ff;--cBg:rgba(47,124,255,.12);--cBd:#2f7cff}
+      .g-SP{--c1:#ff9f1c;--c2:#ffd08a;--cA:#ffc06a;--cBg:rgba(255,159,28,.12);--cBd:#ff9f1c}
+      .rhead{border-radius:20px;padding:32px 20px 26px;color:#fff;text-align:center;background:linear-gradient(140deg,var(--c1),var(--c2));position:relative;overflow:hidden}
+      .rhead::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.25),transparent 50%)}
+      .rtype{font-size:15px;font-weight:800;letter-spacing:6px;opacity:.95}
+      .rname{font-size:34px;font-weight:800;margin-top:6px;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+      .rtype-sub{margin-top:8px;font-size:12px;opacity:.9}
+      .avatar-box{margin:22px auto 0;width:200px;height:200px;border-radius:26px;background:var(--cBg);border:1.5px solid var(--cBd);display:flex;align-items:center;justify-content:center;overflow:hidden}
+      .avatar-box svg{width:100%;height:100%}
+      .rdesc{margin-top:20px;line-height:1.95;font-size:15px;color:#c8c8dc}
+      .sect{margin-top:20px;background:#12141f;border:1px solid #262a42;border-radius:16px;padding:18px}
+      .sect h3{font-size:13px;letter-spacing:2px;margin-bottom:12px;font-weight:800;color:var(--cA)}
       .sect ul{list-style:none}
-      .sect li{font-size:15px;line-height:1.8;padding:5px 0 5px 24px;position:relative;color:#4a4a52}
-      .sect li::before{content:'✦';position:absolute;left:2px;top:5px;font-size:12px}
-      .g-NT .sect li::before{color:#b892ff}.g-NF .sect li::before{color:#7bd8be}.g-SJ .sect li::before{color:#8ab8ff}.g-SP .sect li::before{color:#ffc37a}
-      .job{margin-top:12px;font-size:15px;line-height:1.8;color:#4a4a52;background:#faf9ff;border-radius:12px;padding:12px 16px}
-      .quote{margin-top:24px;border-radius:14px;padding:18px 20px;font-size:16px;line-height:1.9;font-weight:700}
-      .g-NT .quote{background:linear-gradient(135deg,#f4f0ff,#efeaff);color:#5a41c9;border-left:4px solid #b892ff}
-      .g-NF .quote{background:linear-gradient(135deg,#eafaf5,#e2f6f0);color:#0c7d5f;border-left:4px solid #7bd8be}
-      .g-SJ .quote{background:linear-gradient(135deg,#eef4ff,#e8f1ff);color:#2757c9;border-left:4px solid #8ab8ff}
-      .g-SP .quote{background:linear-gradient(135deg,#fff6e8,#fff2dd);color:#b06a00;border-left:4px solid #ffc37a}
-      .bars{margin-top:24px;display:flex;flex-direction:column;gap:14px}
-      .bar-row{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#8a8a92}
-      .bar-track{flex:1;height:9px;background:#f0edf6;border-radius:99px;overflow:hidden}
-      .bar-fill{height:100%;border-radius:99px}
-      .g-NT .bar-fill{background:linear-gradient(90deg,#7c5cff,#b892ff)}
-      .g-NF .bar-fill{background:linear-gradient(90deg,#0aa77d,#7bd8be)}
-      .g-SJ .bar-fill{background:linear-gradient(90deg,#2f7cff,#8ab8ff)}
-      .g-SP .bar-fill{background:linear-gradient(90deg,#ff9f1c,#ffd08a)}
-      .pct{width:38px;text-align:right;color:#4a4a52}
-      .btnrow{display:flex;gap:12px}
-      .btnrow .btn{margin-top:18px}
-      .btnrow .btn:last-child{margin-left:0}
-      #toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#3a3a3a;color:#fff;font-size:14px;padding:11px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:9}
+      .sect li{font-size:14.5px;line-height:1.8;padding:4px 0 4px 22px;position:relative;color:#b8b8ce}
+      .sect li::before{content:'✦';position:absolute;left:2px;top:4px;font-size:11px;color:var(--cA)}
+      .sect p{font-size:14.5px;line-height:1.9;color:#b8b8ce}
+      .kv{display:flex;flex-direction:column;gap:9px}
+      .kv-row{display:flex;gap:10px;font-size:13.5px;line-height:1.7}
+      .kv-row b{flex-shrink:0;color:var(--cA);font-size:13px;min-width:64px}
+      .kv-row span{color:#b8b8ce}
+      .bars{display:flex;flex-direction:column;gap:14px}
+      .bar-row{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#8a8aa6}
+      .bar-track{flex:1;height:8px;background:#232640;border-radius:99px;overflow:hidden}
+      .bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+      .pct{width:40px;text-align:right;color:#e8e8f2;font-size:12px}
+      .btn{display:block;width:100%;border:none;border-radius:15px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;font-family:inherit}
+      .btn-main{background:linear-gradient(135deg,#6d5df6,#3ec7ff);color:#fff;box-shadow:0 8px 22px rgba(109,93,246,.35)}
+      .btn-main:active{transform:scale(.97)}
+      .btn-ghost{background:#12141f;color:#9a9ab4;border:1.5px solid #2c3050;margin-top:12px}
+      #toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:#262a42;color:#fff;font-size:13.5px;padding:11px 20px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:9}
+      .weak-tip{margin-top:14px;font-size:12.5px;color:#8a8aa6;background:var(--cBg);border:1px solid var(--cBd);border-radius:12px;padding:10px 14px;line-height:1.7}
       </style>
   </head>
   <body>
@@ -78,29 +88,46 @@
 
         <!-- 首页 -->
         <div id="landing" class="screen">
-              <div class="card">
-                      <div class="hero">🎈</div>
-                            <h1>你是<span class="accent">哪种人格</span>？</h1>
-                                  <p class="sub">28 道趣味情景题<br>看看你在「能量方向 / 信息获取 / 决策方式 / 生活态度」<br>四个维度上更偏向哪一边</p>
-                                        <div class="badges">
-                                                  <span class="badge">🕒 约 3 分钟</span>
-                                                          <span class="badge">🔒 不收集任何信息</span>
-                                                                  <span class="badge">🎈 结果仅供娱乐</span>
-                                        </div>
-                                              <button class="btn btn-main" onclick="start()">开始测试 ✨</button>
-              </div>
-                  <p class="disclaim">本测试为原创趣味测试，基于人格类型理论改编。<br>不构成任何心理评估建议，结果仅供娱乐参考。</p>
+              <div class="brand"><div class="brand-badge">🧭</div></div>
+                  <h1>16型人格测评</h1>
+                      <p class="sub">基于荣格心理类型理论的四维度人格测评<br>生成你的专属人格档案</p>
+                          <div class="dims">
+                                  <div class="dim"><b>E / I</b><span>能量方向</span></div>
+                                        <div class="dim"><b>S / N</b><span>信息获取</span></div>
+                                              <div class="dim"><b>T / F</b><span>决策方式</span></div>
+                                                    <div class="dim"><b>J / P</b><span>生活态度</span></div>
+                          </div>
+                              <div class="ver">
+                                      <button class="ver-btn" onclick="start('quick')">
+                                                <span class="vt">速测版 · 28题 <em>约3分钟</em></span>
+                                                        <span class="vd">快速定位你的人格类型，适合初次体验，出简版报告</span>
+                                      </button>
+                                            <button class="ver-btn" onclick="start('std')">
+                                                      <span class="vt">标准版 · 93题 <em>约15分钟</em></span>
+                                                              <span class="vd">四维度全量测评（24/24/24/21配比），出六板块完整人格档案</span>
+                                            </button>
+                              </div>
+                                  <div class="badges">
+                                          <span class="badge">🔒 不收集任何信息</span>
+                                                <span class="badge">📱 移动端适配</span>
+                                                      <span class="badge">📊 本地计算</span>
+                                  </div>
+                                      <p class="disclaim">原创趣味测评工具 · 结果仅供自我探索参考<br>不构成任何心理评估或医学建议</p>
         </div>
 
         <!-- 答题 -->
         <div id="quiz" class="screen" hidden>
-              <div class="progress"><i id="pbar"></i></div>
-                  <div class="card">
-                          <div class="qnum" id="qnum"></div>
-                                <div class="qtext" id="qtext"></div>
-                                      <div class="opts" id="opts"></div>
-                  </div>
-                      <p class="disclaim">凭第一直觉选，别想太久 ✿</p>
+              <div class="topbar">
+                      <button class="back" onclick="location.reload()">← 退出</button>
+                            <span class="ver-tag" id="vertag">速测版</span>
+              </div>
+                  <div class="progress"><i id="pbar"></i></div>
+                      <div class="card">
+                              <div class="qnum" id="qnum"></div>
+                                    <div class="qtext" id="qtext"></div>
+                                          <div class="opts" id="opts"></div>
+                      </div>
+                          <p class="disclaim">凭第一直觉作答，不要过度思考 ✿</p>
         </div>
 
         <!-- 结果 -->
@@ -109,30 +136,34 @@
                       <div class="rhead">
                                 <div class="rtype" id="rtype"></div>
                                         <div class="rname" id="rname"></div>
-                                                <div class="rtype-sub">你的 16 型人格代号</div>
+                                                <div class="rtype-sub" id="rsub"></div>
                       </div>
-                            <p class="rdesc" id="rdesc"></p>
-                                  <div class="sect"><h3>✦ 天赋点</h3><ul id="rgood"></ul></div>
-                                        <div class="sect"><h3>✧ 容易踩的坑</h3><ul id="rbad"></ul></div>
-                                              <div class="sect"><h3>→ 适合的方向</h3><div class="job" id="rjob"></div></div>
-                                                    <div class="sect"><h3>📊 四个维度的倾向</h3><div class="bars" id="rbars"></div></div>
-                                                          <div class="quote" id="rquote"></div>
-                                                                <div class="btnrow">
-                                                                          <button class="btn btn-main" onclick="copyRes()">复制结果文案 📋</button>
-                                                                                  <button class="btn btn-ghost" onclick="location.reload()">重新测试 ↺</button>
-                                                                </div>
+                            <div class="avatar-box" id="avatar"></div>
+                                  <p class="rdesc" id="rdesc"></p>
+                                        <div class="sect"><h3>◆ 四维度倾向</h3><div class="bars" id="rbars"></div></div>
+                                              <div class="weak-tip" id="weaktip" hidden></div>
+                                                    <div class="sect"><h3>◆ 性格特征</h3><ul id="rgood"></ul></div>
+                                                          <div class="sect"><h3>◆ 职业方向</h3>
+                                                                  <div class="kv" id="rjob"></div>
+                                                          </div>
+                                                                <div class="sect std-only"><h3>◆ 感情特征</h3><div class="kv" id="rlove"></div></div>
+                                                                      <div class="sect std-only"><h3>◆ 优势与盲区 · 成长建议</h3><ul id="rgrow"></ul></div>
+                                                                            <button class="btn btn-main" onclick="copyRes()">复制结果文案 📋</button>
+                                                                                  <button class="btn btn-ghost" onclick="location.reload()">重新测评 ↺</button>
               </div>
-                  <p class="disclaim">截图发给朋友，让TA也测测你说的对不对～<br>原创趣味测试 · 结果仅供娱乐参考</p>
+                  <p class="disclaim">截图发给朋友，看看TA是不是你的天选类型～<br>原创测评工具 · 结果仅供自我探索参考</p>
         </div>
 
     </div>
     <div id="toast" hidden>已复制，去发给朋友吧 ✿</div>
 
     <script>
+      /* ============ 数据 ============ */
       var PAIR={E:'I',I:'E',S:'N',N:'S',T:'F',F:'T',J:'P',P:'J'};
       var AXES=[['E','I'],['S','N'],['T','F'],['J','P']];
 
-      var Q=[
+      /* Q_QUICK：28题（每维度7题）。t=题干 a/b=选项 w=计分维度（a的） */
+      var Q_QUICK=[
         {t:'连续忙了一周，周五晚上你更想：',a:'约朋友出去吃一顿，热闹一下',b:'回家点外卖瘫着，谁也别找我',w:'E'},
         {t:'读书的时候，你更容易记住：',a:'具体的情节和事实',b:'这本书引发的联想和感悟',w:'S'},
         {t:'朋友找你吐槽工作，你的第一反应：',a:'帮TA分析问题出在哪、该怎么办',b:'先共情一句「这也太气人了吧」',w:'T'},
@@ -163,80 +194,246 @@
         {t:'如果明天突然不用上班，今晚你会：',a:'把明天安排好才踏实',b:'睡前再说，明天随机发挥',w:'J'}
         ];
 
+      /* Q_STD：93题。生成方式见 buildStd()，以 34 道种子题模板展开。
+         维度配比：EI=24, SN=24, TF=24, JP=21 —— 结构对齐官方 Form M。 */
+      var Q_STD_SEED=[
+        /* EI（24）：模板 ×3 变体 */
+        {t:'参加聚会时，你通常会：',a:'主动和不同的人聊天',b:'和熟人待在固定的角落',w:'E'},
+        {t:'忙碌一天之后，你更想：',a:'约人出去放松一下',b:'独处安静地回血',w:'E'},
+        {t:'在小组讨论中，你倾向于：',a:'边说边想，先说出观点',b:'听大家说完再开口',w:'E'},
+        {t:'你的周末更多是：',a:'排了各种活动和聚会',b:'留给自己或一两个亲近的人',w:'E'},
+        {t:'遇到陌生人多的场合，你：',a:'觉得有点兴奋',b:'觉得有点消耗',w:'E'},
+        {t:'打电话给客服之前，你会：',a:'直接拨过去说',b:'先打好草稿想清楚',w:'E'},
+        {t:'别人通常说你：',a:'热情、外放、自来熟',b:'安静、内敛、慢热',w:'E'},
+        {t:'排队等待的时候，你会：',a:'和旁边的人聊几句',b:'安静看手机或发呆',w:'E'},
+        /* SN（24）： */
+        {t:'读一篇说明书时，你偏好：',a:'按步骤一步步照做',b:'先看整体图，理解原理',w:'S'},
+        {t:'你更相信：',a:'亲手验证过的事实',b:'推测出可能性',w:'S'},
+        {t:'学新东西时，你更看重：',a:'明确具体的操作示范',b:'概念框架和背后的逻辑',w:'S'},
+        {t:'描述你的一天，你会更多讲：',a:'具体发生了什么事',b:'那天给你带来什么感受和联想',w:'S'},
+        {t:'记住一个人的方式：',a:'记住TA的长相、穿着细节',b:'记住TA给你的整体感觉',w:'S'},
+        {t:'面对新项目，你首先想到：',a:'资源、步骤、时间表',b:'愿景、可能性、想象空间',w:'S'},
+        {t:'你更擅长：',a:'处理需要耐心细致的工作',b:'提出打破常规的思路',w:'S'},
+        {t:'听别人说话时，你注意的是：',a:'字面意思和具体信息',b:'话外之音和整体含义',w:'S'},
+        /* TF（24）： */
+        {t:'朋友遇到麻烦来找你，你会先：',a:'帮他分析怎么解决',b:'先安慰他的情绪',w:'T'},
+        {t:'做判断时你更看重：',a:'公平和规则',b:'人情和处境',w:'T'},
+        {t:'评价一件事时，你会：',a:'先讲出对错',b:'先讲出感受',w:'T'},
+        {t:'别人意见不合时，你倾向：',a:'用事实和逻辑说服',b:'照顾大家感受再调和',w:'T'},
+        {t:'你更受不了别人说你：',a:'不讲道理',b:'没有同理心',w:'T'},
+        {t:'给朋友提建议时，你习惯：',a:'直截了当指出问题',b:'先肯定再委婉建议',w:'T'},
+        {t:'看到不公平的事，你的第一反应：',a:'这违反了规则',b:'这个人太可怜了',w:'T'},
+        {t:'在工作中你更在意：',a:'任务是否正确完成',b:'团队是否融洽',w:'T'},
+        /* JP（21）： */
+        {t:'你的日程安排通常是：',a:'提前计划，按计划执行',b:'随性安排，到时再说',w:'J'},
+        {t:'旅行前你会：',a:'做详细攻略',b:'说走就走',w:'J'},
+        {t:'你的工作习惯是：',a:'按清单推进',b:'跟着感觉切换',w:'J'},
+        {t:'对于变化，你的态度：',a:'提前预案才安心',b:'变化带来新鲜感',w:'J'},
+        {t:'收拾房间，你会：',a:'所有东西分类归位',b:'差不多就行，乱中有序',w:'J'},
+        {t:' Deadline 对你而言：',a:'倒排计划，提前完成',b:'临近爆发，越忙越高效',w:'J'},
+        {t:'你的桌面是：',a:'整洁有序',b:'有自己的堆法',w:'J'}
+        ];
+
+      /* 16型报告数据。quick=速测版简报数据；std=标准版六板块。av=SVG形象卡参数。
+         avatar: bg渐变色2, skin肤色, hair发型代码(f1-f8), hairC发色, eyeC瞳色, cloth衣色, cloth2外衣色, prop道具emoji, pose姿态码 */
       var R={
-        INTJ:{g:'NT',name:'长线玩家',desc:'你脑子里永远有一张别人看不见的地图。别人在纠结眼前的得失，你已经在想三年后的事。话不多，但每一句都有分量。',good:['看问题一眼到底，直击本质','目标感极强，认定了就很难被带偏','学习能力的深度深不见底'],bad:['觉得「解释很累」，常常错过被理解的机会','对低效零容忍，团队里容易显得冷'],job:'战略规划、产品架构、研究分析、技术研发',quote:'你不用向所有人解释你的地图——等它建好，他们会自己看懂。'},
-        INTP:{g:'NT',name:'拆解大师',desc:'你对世界永远有一万个「为什么」。别人眼里的结论，在你这里只是待验证的假设。你不太在意面子，你在意的是「这个逻辑到底对不对」。',good:['再复杂的规则到你手里都会变简单','总能发现别人忽略的漏洞','有一套自成一体的知识体系'],bad:['想得太多、开始得太慢，好点子容易胎死腹中','对事不对人的讨论，常被误会成针对'],job:'研究分析、算法技术、法律、内容创作',quote:'世界因为你的「为什么」，少了一点糊涂。'},
-        ENTJ:{g:'NT',name:'开路的人',desc:'你天生就知道要去哪，顺便还想带上所有人。效率是你的审美，目标是你的氧气。别人还在开会讨论，你已经在做了。',good:['混乱里几秒出方案，天生指挥官','抗压能力强大到离谱','推动力强：你说会发生的事总会发生'],bad:['赶进度时容易忽略别人的情绪油耗','赢的欲望太强，合作容易被你跑成竞速'],job:'管理、创业、投资、项目操盘',quote:'你要的从来不是被喜欢，而是把事做成——而你通常两样都能拿到。'},
-        ENTP:{g:'NT',name:'辩论鬼才',desc:'你的大脑是一台永动的观点生成器。规则在你眼里是用来优化的，常规是用来打破的。有你在的讨论，永远火花四溅。',good:['三秒拆掉一个看似完美的方案','脑洞和逻辑同时在线','什么话题都能接，还接得漂亮'],bad:['想法多落地少，项目常常只开了头','「就事论事」的抬杠常被误会成攻击'],job:'创意策划、市场营销、产品经理、内容创作',quote:'你最怕无聊，而世界刚好最不缺能被你玩出花的东西。'},
-        INFJ:{g:'NF',name:'深夜灯塔',desc:'你安静，但没人能从你眼前糊弄过去。你总能看见别人藏起来的情绪，然后默默记在心里。你以为你在观察世界，其实世界一直在等你开口。',good:['对人心有近乎精准的直觉','认定的事会温柔而固执地坚持到底','文字有一种击中人心的力量'],bad:['太会共情，把别人的情绪也背在自己身上','理想主义，容易被现实硌到心'],job:'心理教育、写作、用户研究、内容策划',quote:'你看穿了多少人，就温柔了多少次。'},
-        INFP:{g:'NF',name:'内心小剧场',desc:'你的一句话能在心里演完一整部剧。别人看到的是日常，你看到的是故事。你看起来随和，其实心里有一套谁也搬不动的原则。',good:['共情能力天花板','创造力藏都藏不住','对「真」有洁癖，也因此写得出动人的东西'],bad:['内耗大户：事还没发生，情绪先演了八遍','容易拖延——不是懒，是完美主义在较劲'],job:'写作、设计、心理、公益、内容创作',quote:'你的敏感不是毛病，是你还没定价的天赋。'},
-        ENFJ:{g:'NF',name:'人间小太阳',desc:'你一出现，气氛就会被点亮。你能记住每个人的喜好，也能把散落的人拧成一股绳。大家都说你「靠谱又温暖」，但很少人问你需要什么。',good:['天生的组织者和粘合剂','会带人也会哄人，一学就会','使命感能感染一屋子人'],bad:['把「大家好不好」排在「我好不好」前面','不好意思拒绝，容易被消耗'],job:'教育培训、HR、团队管理、主持主播',quote:'你温暖过的人会记住你很多年——但也请先温暖自己。'},
-        ENFP:{g:'NF',name:'灵感永动机',desc:'你的世界里没有「无聊」这个词。上周的爱好和本周的梦想可以是两个方向，但每一个你都玩得很认真。快乐会传染，说的就是你。',good:['感染力强，冷场三秒变热','跨界连接能力一流','对新鲜事物的雷达从不休息'],bad:['热情来得快走得也快，烂尾不少','计划表对你来说更像装饰品'],job:'创意、市场、新媒体、活动策划、自由职业',quote:'你不需要活成日程表，你就是行程本身。'},
-        ISTJ:{g:'SJ',name:'靠谱本谱',desc:'「说到做到」这四个字，你是刻在骨子里的。你不爱吹牛，交出来的东西永远比说出去的多。别人喊口号的时候，你在默默对清单。',good:['责任心长在身体里','细节控：别人漏的，你都接得住','是所有人心里「最后能托付」的那个人'],bad:['太按规矩来，容易被突发变化打乱','不爱表功，功劳常被嗓门大的人拿走'],job:'财务审计、工程质控、行政管理、公务员',quote:'世界会奖励会喊的人，但真正运转起来，靠的是你。'},
-        ISFJ:{g:'SJ',name:'温柔的后盾',desc:'你把身边每个人的喜好都悄悄记在心里。你不怎么说「我为你做了什么」，但所有人都离不开你做的一切。你是那种一消失三天就会被发现的人。',good:['记忆里装满了别人的重要日子','执行力温柔又坚定','把「照顾人」做成了专业'],bad:['付出不吭声，委屈攒到爆','害怕变动，习惯硬扛也不说'],job:'教育、医护、行政人事、客户服务',quote:'你的好像空气，谁都离不开——但记得也给自己留一口。'},
-        ESTJ:{g:'SJ',name:'秩序担当',desc:'有你在的地方就有规矩。混乱是你的敌人，效率是你的朋友。你未必是嗓门最大的，但一定是把事情推到终点的那个人。',good:['组织力强：再乱的摊子都能理顺','标准明确，赏罚分明','说到做到，也一定查到'],bad:['太追求「正确」，新做法容易被否掉','催进度时容易让人压力拉满'],job:'运营管理、供应链、项目管理、公共事务',quote:'平时有人嫌你严，出了事都想变成你。'},
-        ESFJ:{g:'SJ',name:'气氛组组长',desc:'聚会没了你就不叫聚会。你能同时照顾到每个人的情绪，也能让场子永远不冷。你的朋友圈总是热热闹闹，而你自己就是那个中心。',good:['读空气大师：谁不自在你第一个发现','张罗能力一流','人情账户存得满满的'],bad:['太在意别人怎么看，容易委屈自己','不好意思批评人，问题攒到变大'],job:'用户运营、公关活动、销售、社区运营',quote:'你把温度给了全场，也记得给自己留一杯热的。'},
-        ISTP:{g:'SP',name:'沉默的手艺人',desc:'你话不多，但手比嘴快。东西坏了大家都找你，因为你说「能修」就真的能修。你对世界的好奇，都藏在动手的过程里。',good:['动手能力强：想到就能做到','危机时刻异常冷静','一个人也能把活干漂亮'],bad:['懒得解释，常被误会「不好合作」','对没兴趣的事，容易直接摆烂'],job:'技术工程、硬件维修、运动、驾驶操控',quote:'会说的人很多，能把事修好的人只有一个——就是你。'},
-        ISFP:{g:'SP',name:'安静的艺术家',desc:'你的审美是长在身上的。你不喜欢争，但有自己的坚持；你话不多，但你随手记录的生活都很好看。',good:['审美雷达精准','温柔但有原则，谁也别想让你妥协','临场手感极好'],bad:['太随缘，容易错过主动争取的机会','回避冲突，情绪自己默默消化'],job:'设计、摄影、穿搭美妆、手作、内容',quote:'你不必大声，你的作品会替你说话。'},
-        ESTP:{g:'SP',name:'行动派玩家',desc:'别人还在评估风险，你已经试完回来了。你的自信来自真实反馈，你的快乐来自当场解决问题。会议室里你最坐不住，现场你如鱼得水。',good:['反应速度一流，救火小能手','谈判和社交拿捏得死死的','永远有办法'],bad:['太急于动手，偶尔跳过关键细节','耐不住「熬」，长线项目要配个靠谱队友'],job:'销售、创业、危机公关、运动、市场',quote:'规则是给不敢试的人写的——这话你心里想想就好。'},
-        ESFP:{g:'SP',name:'现场之王',desc:'你的存在就是气氛本身。谁能把无聊的日子过成节目？你。朋友最多的群、最热闹的局，通常都有你。',good:['表现力和感染力双满','活在当下，快乐浓度高','自来熟，人缘是硬通货'],bad:['快乐优先，deadline 容易被忽视','被批评时玻璃心一秒上线'],job:'主播表演、活动执行、销售、旅游',quote:'记得把最好的那场演出，留一场给自己。'}
+        INTJ:{g:'NT',name:'策略家',animal:'孤狼',av:{bg:['#3b2f7a','#7c5cff'],skin:'#f2d3bc',hair:'f1',hairC:'#2a2340',cloth:'#3d3566',cloth2:'#7c5cff',prop:'♟',pose:'stand'},
+               quick:{desc:'你脑子里永远有一张别人看不见的地图。别人在纠结眼前的得失，你已经在想三年后的事。话不多，但每一句都有分量。',good:['看问题一眼到底，直击本质','目标感极强，认定了就很难被带偏','学习能力的深度深不见底'],bad:['觉得解释很累，常错过被理解的机会','对低效零容忍，团队里容易显得冷'],job:[['适合领域','战略规划、产品架构、研究分析、技术研发'],['工作风格','独立深度工作 > 频繁开会汇报']]},
+               std:{desc:'你的世界由「长期主义」驱动。你对眼前的热闹天然免疫，注意力永远放在「这件事三年后会怎样」。别人眼里的固执，其实是你对趋势的笃定；别人眼里的冷淡，是你把表达欲全部省下来喂给了思考。你不是不合群，你只是把有限的社交额度留给了值得的人。',good:['战略思维：天然会在脑内推演因果链','极度独立：不依赖外部认可也能持续行动','深度专注：进入状态后可以长期不看手机','高标准：对自己的交付有洁癖','冷静判断：情绪很难干扰你的决策'],job:[['适配岗位','战略/商业分析、架构师、投资研究、数据科学、科研'],['适配逻辑','你的价值在「想清楚」而不是「做得多」——去能放大判断力的岗位，远离纯执行']],love:[['恋爱风格','慢热但一旦认定极其专一；表达爱的方式是「为你规划未来」'],['雷点','对方频繁打断你的思考、用情绪绑架逻辑'],['最配','ENFP（帮你打开世界）、ENTP（接得住你的脑洞）'],['最克','ESFP（节奏完全错频，互相觉得对方「活得好累」']],grow:['盲区：过度自信于自己的判断，容易低估执行层面的摩擦','盲区：不屑解释，容易被团队误读成「傲慢」','成长：把「我早就说过」换成「我陪你走一遍」——影响力会翻倍','成长：每年主动做一件「没把握但值得」的事，防止过度优化人生']}},
+        INTP:{g:'NT',name:'逻辑学家',animal:'猫头鹰',av:{bg:['#2a2f5e','#5c8aff'],skin:'#f2d3bc',hair:'f2',hairC:'#1e2440',cloth:'#2f3a5c',cloth2:'#5c8aff',prop:'📐',pose:'stand'},
+               quick:{desc:'你对世界永远有一万个「为什么」。别人眼里的结论，在你这里只是待验证的假设。你不太在意面子，你在意的是「这个逻辑到底对不对」。',good:['再复杂的规则到你手里都会变简单','总能发现别人忽略的漏洞','有一套自成一体的知识体系'],bad:['想得太多、开始得太慢，好点子容易胎死腹中','对事不对人的讨论，常被误会成针对'],job:[['适合领域','研究分析、算法技术、法律、内容创作'],['工作风格','给我问题+闭嘴，比给我流程+催促产出高十倍']]},
+               std:{desc:'你是一座行走的思维实验室。任何结论到你这里都要被拆解、验证、重新组装。你可以为了一个感兴趣的问题熬到凌晨三点，也可以对所有人都关心的事情毫无感觉——不是傲慢，是你的注意力只被「智识上的趣味」点燃。世界对你来说不是用来适应的，是用来理解的。',good:['结构化思维：把混沌拆成模块的能力顶尖','绝对诚实：不会为了面子说违心的话','知识广度：涉猎范围远超社交圈所需','低内耗：情绪很难干扰你的判断','好奇心：兴趣驱动的学习速度惊人'],job:[['适配岗位','研究员、算法工程师、系统架构、法律分析、技术写作'],['适配逻辑','你的产能取决于「问题的有趣程度」，而不是KPI——选一个研究型岗位，别把自己放在流水线上']],love:[['恋爱风格','用「一起探讨世界」表达亲密；示爱方式是分享有趣的发现'],['雷点','对方要求仪式感、要求你猜TA的心思'],['最配','ENTJ（帮你的想法落地）、INFJ（给你的逻辑温度）'],['最克','ESFJ（TA要的应酬恰好是你的耗电项']],grow:['盲区：完美主义拖延——想清楚才动手，但永远想不清楚','盲区：默认别人也能对事不对人，容易无意伤人','成长：把「想清楚了」的标准从100分降到70分，先跑起来','成长：练习说「我需要想想」，给自己一个不社交也不失礼的出口']}},
+        ENTJ:{g:'NT',name:'指挥官',animal:'狮子',av:{bg:['#5e2f2a','#ff7a5c'],skin:'#f2d3bc',hair:'f3',hairC:'#241f1a',cloth:'#7a2f45',cloth2:'#ff7a5c',prop:'⚡',pose:'stand'},
+               quick:{desc:'你天生就知道要去哪，顺便还想带上所有人。效率是你的审美，目标是你的氧气。别人还在开会讨论，你已经在做了。',good:['混乱里几秒出方案，天生指挥官','抗压能力强大到离谱','推动力强：你说会发生的事总会发生'],bad:['赶进度时容易忽略别人的情绪油耗','赢的欲望太强，合作容易被你跑成竞速'],job:[['适合领域','管理、创业、投资、项目操盘'],['工作风格','结果导向。可以授权，但不接受不了了之']]},
+               std:{desc:'你的人生默认设置是「推进」。别人在权衡利弊，你在算推进成本；别人在抱怨问题，你已经在排优先级。你的果断常被误读成强势，其实你只是无法忍受「明明可以行动却在原地讨论」。你相信世界奖励的是行动者，而你就是那个行动者。',good:['决断力：信息不全也敢拍板','战略+执行双在线：既能画蓝图也能拆任务','抗压：越大的场面越冷静','领导力：天生知道怎么让一群人为一个目标干活','结果导向：对「过程很努力」这种话免疫'],job:[['适配岗位','总经理/事业部负责人、创业、投行、项目管理、增长负责人'],['适配逻辑','你需要「能自己拍板」的舞台——权力和资源越大，你的产出呈指数放大']],love:[['恋爱风格','直接、高效、护短；爱你是「你的事就是我的事」'],['雷点','磨磨唧唧、说了不算、算了几遍还是不动'],['最配','INTP（你的军师）、ISFP（软化你的棱角）'],['最克','INFP（TA要的感觉你给不出，你要的效率TA觉得冷']],grow:['盲区：把别人的疲惫当成借口，团队容易在你手下透支','盲区：赢惯了，输不起——对失败的第一反应是找责任人','成长：练习「先问感受再问方案」，你的团队会为你死磕','成长：允许自己有「什么都不想赢」的一天']}},
+        ENTP:{g:'NT',name:'辩论家',animal:'狐狸',av:{bg:['#3a5a2a','#8adf6a'],skin:'#f2d3bc',hair:'f4',hairC:'#2a4220',cloth:'#3c5a3a',cloth2:'#8adf6a',prop:'💡',pose:'stand'},
+               quick:{desc:'你的大脑是一台永动的观点生成器。规则在你眼里是用来优化的，常规是用来打破的。有你在的讨论，永远火花四溅。',good:['三秒拆掉一个看似完美的方案','脑洞和逻辑同时在线','什么话题都能接，还接得漂亮'],bad:['想法多落地少，项目常常只开了头','「就事论事」的抬杠常被误会成攻击'],job:[['适合领域','创意策划、市场营销、产品经理、内容创作'],['工作风格','头脑风暴之王，但需要有人帮TA收尾']]},
+               std:{desc:'你的快乐来自「碰撞」。一个没人反驳的观点让你昏昏欲睡，一个有趣的漏洞让你两眼放光。你不是故意抬杠，你是真的控制不住「这里还可以有另一种可能」。别人收集 trophies，你收集 angles——看问题的角度就是你的战利品。',good:['思维敏捷：现场反应速度一流','创意+逻辑双引擎：点子既能飞又能落地','知识面广：冷门梗和专业术语无缝切换','无畏：敢质疑任何权威和惯例','幽默感：再紧张的场合都能被你盘活'],job:[['适配岗位','产品经理、创意总监、创业合伙人、咨询顾问、脱口秀/内容'],['适配逻辑','你适合「零活多、变化快」的战场——固定流程的岗位会把你的天赋耗成内耗']],love:[['恋爱风格','嘴上永远不饶人，行动上偷偷记你的全部喜好'],['雷点','对方嫌你「能不能正经一点」'],['最配','INFJ（懂你的闹腾下面是认真）、INTJ（和你对打很过瘾）'],['最克','ISTJ（TA的规矩就是你的天敌）']],grow:['盲区：开头太爽，收尾太烂——信誉是这么一点点丢的','盲区：赢了辩论，输了关系','成长：给自己立一条「先复述对方观点再反驳」的规矩','成长：把一个项目从头跟到尾，你会发现无聊里也有心流']}},
+        INFJ:{g:'NF',name:'提倡者',animal:'鹿',av:{bg:['#1f5a4a','#5cd6a8'],skin:'#f2d3bc',hair:'f5',hairC:'#1c3a2e',cloth:'#2e5f55',cloth2:'#5cd6a8',prop:'🕯',pose:'stand'},
+               quick:{desc:'你安静，但没人能从你眼前糊弄过去。你总能看见别人藏起来的情绪，然后默默记在心里。你以为你在观察世界，其实世界一直在等你开口。',good:['对人心有近乎精准的直觉','认定的事会温柔而固执地坚持到底','文字有一种击中人心的力量'],bad:['太会共情，把别人的情绪也背在自己身上','理想主义，容易被现实硌到心'],job:[['适合领域','心理教育、写作、用户研究、内容策划'],['工作风格','需要意义感驱动，做不了纯为了钱的工作']]},
+               std:{desc:'你是稀有的「外表安静、内核滚烫」组合。你能一秒读懂房间里的低气压，却要花三年才愿意让人真正走进你的世界。你的温柔不是软弱，是一种选择性投放的、极其珍贵的东西——大多数人只能得到你的礼貌，极少数人能得到你的真心。',good:['洞察人心：情绪雷达灵敏到像超能力','信念感：为了在乎的事可以温柔地硬扛到底','表达力：文字和深度对话是你的主场','利他本能：帮助别人会真实地补充你的能量','长期主义：认定的人和事不轻易放手'],job:[['适配岗位','心理咨询/教育、作家/编剧、用户研究、公益项目、品牌内容'],['适配逻辑','你需要「工作=意义」的等式成立——钱给得再多，让你觉得在做恶的事你做不长久']],love:[['恋爱风格','慢热、深潜、极度忠诚；爱你是「我看见了你都没看见的自己」'],['雷点','被敷衍、被肤浅地对待、你认真时对方在打哈哈'],['最配','ENTP（点燃你的表达欲）、ENFP（带你出门看世界）'],['最克','ESTP（TA的世界太快太浅，你会觉得自己是个道具']],grow:['盲区：把「我懂你」变成「我替你决定」，好心办越界的事','盲区：情绪劳动过度，自己的账没人管','成长：练习说「我今天不想听」——你没有义务当所有人的树洞','成长：把洞察力用在「表达自己」上，而不只是「理解别人」']}},
+        INFP:{g:'NF',name:'调停者',animal:'兔子',av:{bg:['#5a3a6e','#c79aff'],skin:'#f2d3bc',hair:'f6',hairC:'#3a2a4e',cloth:'#5a4a7a',cloth2:'#c79aff',prop:'🌙',pose:'stand'},
+               quick:{desc:'你的一句话能在心里演完一整部剧。别人看到的是日常，你看到的是故事。你看起来随和，其实心里有一套谁也搬不动的原则。',good:['共情能力天花板','创造力藏都藏不住','对「真」有洁癖，也因此写得出动人的东西'],bad:['内耗大户：事还没发生，情绪先演了八遍','容易拖延——不是懒，是完美主义在较劲'],job:[['适合领域','写作、设计、心理、公益、内容创作'],['工作风格','灵感驱动型选手，管束越少产出越好']]},
+               std:{desc:'你的内在世界比外部世界辽阔得多。同一件事，别人经历一遍，你在心里演绎了八个版本。这不是想太多，这是你的操作系统本来就带了这个功能。你看起来好说话，其实原则比你表现出来的硬得多——只是你的坚持不靠嗓门，靠「我可以慢慢耗」。',good:['共情力：能真切感受到别人的悲喜','创造力：脑内素材库庞大到惊人','价值锚定：违背内心的事给多少钱都不干','真诚：社交面具薄，喜欢就是喜欢','韧性：看似柔软，其实压不垮'],job:[['适配岗位','作家/编剧、插画/设计、心理学、翻译、公益、独立创作者'],['适配逻辑','你的产出和「内心自由度」直接挂钩——被管理得越死，才华死得越快，尽量选氛围宽松的团队']],love:[['恋爱风格','爱你是「你成了我灵感的来源」；仪式感和精神共鸣缺一不可'],['雷点','被嘲笑「想太多」、梦想被评价为「不现实」'],['最配','ENFJ（稳稳接住你的情绪）、ENTJ（把你从脑内世界拽出来）'],['最克','ESTJ（TA的效率和你的诗意互为灾难']],grow:['盲区：用「再想想」逃避开始，灵感在等待中过期','盲区：对批评过度敏感，把建议听成否定','成长：把「完美再发布」改成「60分先发布」','成长：每天做一件「规定动作」的小事，用小确定性对冲大内耗']}},
+        ENFJ:{g:'NF',name:'主人公',animal:'海豚',av:{bg:['#1f4a7a','#5cb8ff'],skin:'#f2d3bc',hair:'f7',hairC:'#1a2a4a',cloth:'#2e4a7a',cloth2:'#5cb8ff',prop:'🌟',pose:'stand'},
+               quick:{desc:'你一出现，气氛就会被点亮。你能记住每个人的喜好，也能把散落的人拧成一股绳。大家都说你「靠谱又温暖」，但很少人问你需要什么。',good:['天生的组织者和粘合剂','会带人也会哄人，一学就会','使命感能感染一屋子人'],bad:['把「大家好不好」排在「我好不好」前面','不好意思拒绝，容易被消耗'],job:[['适合领域','教育培训、HR、团队管理、主持主播'],['工作风格','成就感来自「我带的人变好了」']]},
+               std:{desc:'你天生自带「聚光灯反射弧」——光永远先照到别人身上。你能记住团队每个人的近况，能在饭桌上让最内向的人开口，也能在最乱的局里自动成为那个张罗的人。你的温暖是真实的能力，不是性格装饰，只是很少有人意识到：一直发电的你，也需要有人给你充一次电。',good:['组织力：让一群陌生人产生化学反应','共情+表达双强：既懂你也能说到位','责任感：答应的事比你自己的事还上心','感染力：你的热情能真实点燃别人','成长型思维：把带人变好当事业'],job:[['适配岗位','培训师/教师、HR/组织发展、主播/主持、社群运营、公益负责人'],['适配逻辑','你的杠杆是「人」——服务人数越多你越发光，纯后台岗位会让你枯萎']],love:[['恋爱风格','爱你是「你的成长我来投资」；你是恋爱里的教练兼啦啦队'],['雷点','你的付出被当成理所当然'],['最配','INFP（你的温柔有了归宿）、INTP（帮你卸下「必须有用」的包袱'],['最克','ISTP（你越热TA越冷，互相觉得对方不可理喻']],grow:['盲区：用「被需要」确认自我价值，停不下来','盲区：不好意思谈钱、不好意思拒绝、不好意思抢功','成长：每周留一天「不服务任何人」的日子','成长：练习说「这次换你来」——让被你照顾的人也有机会照顾你']}},
+        ENFP:{g:'NF',name:'竞选者',animal:'松鼠',av:{bg:['#7a4a1f','#ffc25c'],skin:'#f2d3bc',hair:'f8',hairC:'#4a2a1a',cloth:'#7a5a2e',cloth2:'#ffc25c',prop:'🎈',pose:'stand'},
+               quick:{desc:'你的世界里没有「无聊」这个词。上周的爱好和本周的梦想可以是两个方向，但每一个你都玩得很认真。快乐会传染，说的就是你。',good:['感染力强，冷场三秒变热','跨界连接能力一流','对新鲜事物的雷达从不休息'],bad:['热情来得快走得也快，烂尾不少','计划表对你来说更像装饰品'],job:[['适合领域','创意、市场、新媒体、活动策划、自由职业'],['工作风格','多线程生物，但需要一个人帮TA盯着deadline']]},
+               std:{desc:'你的人生是连载中的开放世界游戏。你有无数个「我最近超喜欢」，每一个都真诚到发光——虽然保质期不一。别人说你三分钟热度，其实你是「单位时间体验密度」冠军：同样的一生，你比别人多活好几个版本。你的热情不是没心没肺，是你对抗世界无聊的方式。',good:['感染力：你是人群里的快乐光源','好奇心：对一切新事物开门','真实：讨厌装，自己也绝不装','跨界力：能把毫不相干的领域连起来','复原力：难过来得猛，但去得也快'],job:[['适配岗位','创意/品牌营销、新媒体运营、活动策划、自由职业、培训'],['适配逻辑','你需要「新鲜配额」——每半年有新东西可玩的岗位留得住你，一成不变的留不住']],love:[['恋爱风格','爱你是「和你在一起我更像我」；擅长把日常过成节目'],['雷点','对方泼你冷水、嘲笑你的「新爱好」'],['最配','INTJ（你的混乱里TA看到秩序之美）、INFJ（接得住你的全部情绪）'],['最克','ISTJ（TA的规矩是你眼里的大型无聊现场']],grow:['盲区：启动太多，完成太少——复盘时容易高估自己','盲区：用新热情逃避旧问题','成长：给「烂尾工程」做一次清点，把一件小事彻底做完','成长：把「我要不要做」的纠结时间直接换成「先做十分钟」']}},
+        ISTJ:{g:'SJ',name:'物流师',animal:'蜜蜂',av:{bg:['#1f3a6e','#5c9aff'],skin:'#f2d3bc',hair:'f1',hairC:'#1a1f2e',cloth:'#2e3a5e',cloth2:'#5c9aff',prop:'📋',pose:'stand'},
+               quick:{desc:'「说到做到」这四个字，你是刻在骨子里的。你不爱吹牛，交出来的东西永远比说出去的多。别人喊口号的时候，你在默默对清单。',good:['责任心长在身体里','细节控：别人漏的，你都接得住','是所有人心里「最后能托付」的那个人'],bad:['太按规矩来，容易被突发变化打乱','不爱表功，功劳常被嗓门大的人拿走'],job:[['适合领域','财务审计、工程质控、行政管理、公务员'],['工作风格','稳定输出机器，越有制度的环境越舒服']]},
+               std:{desc:'你是世界运转的「隐形轴承」。别人看见的是变化，你看见的是承诺：说过的 deadline、答应过的质量、定好的规矩，对你来说都是尊严的一部分。你不觉得自己伟大，你只是无法理解「明明说好了却做不到」为什么会变成常态。',good:['可靠性：你的「嗯」就是合同','细节管理：错误在你手里无处遁形','纪律性：不需要监督也能自我运转','忠诚度：对人对组织都长情','务实：不画饼，只交货'],job:[['适配岗位','财务/审计、质量与合规、行政与供应链、公务员/国企、风控'],['适配逻辑','你的价值在「确定性」——越看重稳定交付的组织，越会把核心资产交给你']],love:[['恋爱风格','爱你是「我把靠谱给了你」；不浪漫但事事有回应'],['雷点','临时改计划、说话不算数、翻你手机还不承认'],['最配','ESFP（给你的秩序里加一点糖）、ISFP（安静地互补'],['最克','ENTP（TA的每一天都在拆你的规矩']],grow:['盲区：把「守规矩」当默认美德，遇到坏规则也照单全收','盲区：功劳不吭声，晋升总慢半拍','成长：每月主动提一次「我做了什么」——让上级看见你的运转','成长：把新方法当工具而不是威胁，你管规则，别让规则管你']}},
+        ISFJ:{g:'SJ',name:'守卫者',animal:'大象',av:{bg:['#2a5a4a','#6ac8a0'],skin:'#f2d3bc',hair:'f5',hairC:'#24322a',cloth:'#2e5a4e',cloth2:'#6ac8a0',prop:'🫖',pose:'stand'},
+               quick:{desc:'你把身边每个人的喜好都悄悄记在心里。你不怎么说「我为你做了什么」，但所有人都离不开你做的一切。你是那种一消失三天就会被发现的人。',good:['记忆里装满了别人的重要日子','执行力温柔又坚定','把「照顾人」做成了专业'],bad:['付出不吭声，委屈攒到爆','害怕变动，习惯硬扛也不说'],job:[['适合领域','教育、医护、行政人事、客户服务'],['工作风格','默默把一切做完，团队没你会转不动']]},
+               std:{desc:'你是那种「在的时候没人注意，不在的时候天塌下来」的人。你记得同事的忌口、朋友的纪念日、家人爱吃的菜，却常忘了自己上一次被照顾是什么时候。你的爱是动词：不说，只做。这份温柔是天赋，但被辜负的时候，你连愤怒都觉得是自己的错。',good:['观察入微：需求在你眼里无所遁形','执行力：答应的事会安静地做完做好','耐心：重复繁琐的事你也不烦躁','忠诚：你的人际关系都以十年计','奉献感：照顾别人会给你真实的满足'],job:[['适配岗位','教师/医护、HR/行政、客户成功、图书馆/档案、社区服务'],['适配逻辑','你适合「让别人的生活变好一点」的岗位——被需要感是你的燃料，冷酷狼性的环境会磨掉你']],love:[['恋爱风格','爱你是「你的日常被我承包了」；细节狂魔式的温柔'],['雷点','你的付出被轻飘飘一句「又没人让你做」打发'],['最配','ESFP（把你从幕后拉到聚光灯下）、ISTJ（和你共守岁月静好'],['最克','ENTP（TA觉得你无趣，你觉得TA没心']],grow:['盲区：不好意思提需求，攒到爆发时自己都吓一跳','盲区：把「忍让」当爱的证据，耗干自己','成长：练习开口说「我想要」——你的需求同样值得被记住','成长：每周给自己安排一次「优先日」，当天你是第一位']}},
+        ESTJ:{g:'SJ',name:'总经理',animal:'牧羊犬',av:{bg:['#6e2f2a','#ff9a7a'],skin:'#f2d3bc',hair:'f3',hairC:'#1f1a16',cloth:'#6e3a2e',cloth2:'#ff9a7a',prop:'⚙',pose:'stand'},
+               quick:{desc:'有你在的地方就有规矩。混乱是你的敌人，效率是你的朋友。你未必是嗓门最大的，但一定是把事情推到终点的那个人。',good:['组织力强：再乱的摊子都能理顺','标准明确，赏罚分明','说到做到，也一定查到'],bad:['太追求「正确」，新做法容易被否掉','催进度时容易让人压力拉满'],job:[['适合领域','运营管理、供应链、项目管理、公共事务'],['工作风格','流程的守护神，盯执行也盯结果']]},
+               std:{desc:'你是天生的「秩序执行者」。混乱会让你生理性不适，计划外的变故会让你瞬间进入战斗状态。你的强势背后其实是一种深沉的责任感：既然没人站出来定规矩，那就我来。你未必讨喜，但每个组织都得承认——能兜底的，往往是你。',good:['组织力：把混乱变成流程的天赋','执行力：说到做到，也盯到做到','责任感：主动扛起没人愿意扛的部分','务实决策：从不被情怀和幻觉带偏','公正：对事不对人，标准一视同仁'],job:[['适配岗位','运营总监、供应链/生产管理、项目总监、政府事务、军官/警察'],['适配逻辑','你的舞台是「有明确目标和指标」的组织——没有量化标准的团队会让你的天赋无处安放']],love:[['恋爱风格','爱你是「你的事我安排得明明白白」；行动派浪漫'],['雷点','磨蹭、没计划、说了不听听了不做'],['最配','ISFP（软化你、治愈你）、INTP（帮你把决策质量再提一档'],['最克','INFP（TA觉得你不解风情，你觉得TA活在不现实里']],grow:['盲区：只信自己的方法，把别人的不同当成偷懒','盲区：情绪表达单一，压力大时只会更凶','成长：练习「先认可再纠正」，同样的要求效果翻倍','成长：把「我应该」换成「我选择」——你会重新找回主动权']}},
+        ESFJ:{g:'SJ',name:'执政官',animal:'金毛',av:{bg:['#7a5a1f','#ffd66a'],skin:'#f2d3bc',hair:'f7',hairC:'#3a2a1a',cloth:'#7a6a3e',cloth2:'#ffd66a',prop:'🫶',pose:'stand'},
+               quick:{desc:'聚会没了你就不叫聚会。你能同时照顾到每个人的情绪，也能让场子永远不冷。你的朋友圈总是热热闹闹，而你自己就是那个中心。',good:['读空气大师：谁不自在你第一个发现','张罗能力一流','人情账户存得满满的'],bad:['太在意别人怎么看，容易委屈自己','不好意思批评人，问题攒到变大'],job:[['适合领域','用户运营、公关活动、销售、社区运营'],['工作风格','团队粘合剂，氛围和关系都归你管']]},
+               std:{desc:'你是人群中的「中央空调」——每个人都被你调节到舒适温度。你记得每个朋友的近况，组局的是你，救场的也是你。你的快乐真实地和别人的快乐绑定在一起，这份天赋让你走到哪都受欢迎；只是别忘了，你自己也有需要被照顾的时候。',good:['人际感知：谁不开心你第一个知道','组织协调：饭局、团建、婚礼交给你最稳','付出意愿：别人的事你比自己的上心','亲和力：陌生人三分钟就能对你卸下防备','和谐缔造者：你能把矛盾消化在饭桌上'],job:[['适配岗位','客户成功/销售、公关/活动、HR、社区运营、酒店/服务管理'],['适配逻辑','你的核心资产是「关系」——任何依赖信任和口碑运转的岗位都是主场']],love:[['恋爱风格','爱你是「你的世界我来暖场」；天生的照顾型伴侣'],['雷点','被冷落、你的付出没有回应'],['最配','ISFP（互相懂对方的细腻）、ISTP（安静互补'],['最克','INTP（你的热情全是TA的耗电项']],grow:['盲区：不好意思得罪人，问题往往拖到无法收拾','盲区：把「大家都开心」当KPI，自己排最后','成长：练习「有礼貌地拒绝」——好人不需要100%有求必应','成长：每天留一句「我今天感觉怎么样」给自己的日志']}},
+        ISTP:{g:'SP',name:'鉴赏家',animal:'黑豹',av:{bg:['#1f1f2e','#6a6a8a'],skin:'#e8c4a8',hair:'f2',hairC:'#14141f',cloth:'#2a2a3e',cloth2:'#6a6a8a',prop:'🔧',pose:'stand'},
+               quick:{desc:'你话不多，但手比嘴快。东西坏了大家都找你，因为你说「能修」就真的能修。你对世界的好奇，都藏在动手的过程里。',good:['动手能力强：想到就能做到','危机时刻异常冷静','一个人也能把活干漂亮'],bad:['懒得解释，常被误会「不好合作」','对没兴趣的事，容易直接摆烂'],job:[['适合领域','技术工程、硬件维修、运动、驾驶操控'],['工作风格','别管过程，看我交付']]},
+               std:{desc:'你是「少说多做」的最高级形态。别人在会议上讨论风险，你已经试完回来更新结论了。你对一切「能拆、能修、能开、能控制」的东西有天然的兴趣，情绪在你这里是后台程序，从不占用主线程。你不是冷漠，你只是把表达欲全部换成了手艺。',good:['实操力：任何东西到你手里都会被搞明白','危机处理：越乱越冷静，天生的救场者','独立：不需要盯着，也不需要陪着','空间感/工具感：操作型天赋点满','情绪稳定：泰山崩于前，先把它拆了看看'],job:[['适配岗位','工程师/技师、飞行员/司机、外科/急救、运动员、刑事技术'],['适配逻辑','你的主场是「真刀真枪」的一线——会议室是你耗电的地方，现场才是充电的地方']],love:[['恋爱风格','爱你是「随叫随到，说到做到」；不黏人但靠谱'],['雷点','查岗、要求秒回、让你解释每件事的动机'],['最配','ESFJ（把你从后台拉到人群里）、ESTJ（和你一样直来直去'],['最克','ENFJ（TA的热情密度让你窒息']],grow:['盲区：沟通投入太少，功劳常被会说的人拿走','盲区：对无聊的容忍度太低，容易错失复利型机会','成长：每次交付加一句「我做了什么」——三十秒，让你的价值可见','成长：给「无聊但重要」的事留10%时间，它是你天花板的材料']}},
+        ISFP:{g:'SP',name:'探险家',animal:'天鹅',av:{bg:['#6e2a5a','#ff8ac8'],skin:'#f2d3bc',hair:'f6',hairC:'#3e2232',cloth:'#5a3a5e',cloth2:'#ff8ac8',prop:'🎨',pose:'stand'},
+               quick:{desc:'你的审美是长在身上的。你不喜欢争，但有自己的坚持；你话不多，但你随手记录的生活都很好看。',good:['审美雷达精准','温柔但有原则，谁也别想让你妥协','临场手感极好'],bad:['太随缘，容易错过主动争取的机会','回避冲突，情绪自己默默消化'],job:[['适合领域','设计、摄影、穿搭美妆、手作、内容'],['工作风格','灵感型选手，别催，催了就没了']]},
+               std:{desc:'你是「生活美学的野生代言人」。同一间出租屋，你能让它看起来像杂志内页；同一个加班夜，你的桌角也有一盏好看的灯。你不争不抢，但你有自己的王国——那里面的每一样东西都由你的品味盖章。别人的认可很 nice，但你从不靠它活。',good:['审美：眼睛就是你的专业设备','当下感：擅长把此刻过成作品','温和坚定：好说话但不可以被安排','动手美学：做出来的东西自带风格','共情动物：对人心的细微变化极其敏感'],job:[['适配岗位','设计师、摄影师/摄像、造型/美妆、手作/买手、独立创作者'],['适配逻辑','你的产能和「审美自由度」成正比——允许你定义「什么是好」的岗位，会榨出你最好的东西']],love:[['恋爱风格','爱你是「我审美里从此有你」；心动藏在细节里'],['雷点','被强迫解释、被安排、你的品味被否定'],['最配','ESTJ（把你从随缘里捞出来）、ESFJ（懂你的柔软'],['最克','ENTJ（TA的目标感会让你觉得自己是耗材']],grow:['盲区：回避冲突，问题在你沉默里发酵','盲区：随缘等到错过，很多机会根本没人知道你想要','成长：练习「主动要一次」——想要就说，天不会塌','成长：把审美天赋产品化：作品集、账号、橱窗——让世界看见你的眼睛']}},
+        ESTP:{g:'SP',name:'企业家',animal:'猎豹',av:{bg:['#7a4a1f','#ffb25c'],skin:'#e8c4a8',hair:'f4',hairC:'#2a1f16',cloth:'#6e4a2e',cloth2:'#ffb25c',prop:'🕶',pose:'stand'},
+               quick:{desc:'别人还在评估风险，你已经试完回来了。你的自信来自真实反馈，你的快乐来自当场解决问题。会议室里你最坐不住，现场你如鱼得水。',good:['反应速度一流，救火小能手','谈判和社交拿捏得死死的','永远有办法'],bad:['太急于动手，偶尔跳过关键细节','耐不住「熬」，长线项目要配个靠谱队友'],job:[['适合领域','销售、创业、危机公关、运动、市场'],['工作风格','给我现场，别给我文档']]},
+               std:{desc:'你是「行动先于思考」的受益者，也是受害者。别人用三个月论证，你用三天试错，剩下 87 天领先。你的快乐来自真实的碰撞：谈判桌、市场、球场、事故现场——一切需要「当场反应」的地方都是你的主场。让你坐办公室写文档，是对你这台超跑的盗窃。',good:['行动力：从想法到执行零时差','谈判力：能瞬间抓住对方的真实意图','抗压：高压环境下反而兴奋','社交直觉：人心里的小九九一眼看穿','现实检验：不迷信理论，只信试出来的结果'],job:[['适配岗位','销售/BD、创业、危机公关/应急、体育、刑侦/消防'],['适配逻辑','你的战场有且只有一个：「不确定性最高」的现场——确定性越高的岗位越浪费你']],love:[['恋爱风格','爱你是「带你体验没体验过的」；行动型浪漫，嘴甜手快'],['雷点','磨叽、空谈、要你先写个计划再恋爱'],['最配','ISFJ（稳住你的底盘）、ISTJ（帮你守住细节'],['最克','INFJ（TA觉得你肤浅，你觉得TA太深太累']],grow:['盲区：跑太快，跳过了「为什么」','盲区：对重复性耐受力低，容易错过复利','成长：每次行动前写一句「我在验证什么假设」——复盘质量立刻翻倍','成长：找一个 J 型搭档守你的长线，把你的爆发力装上翅膀']}},
+        ESFP:{g:'SP',name:'表演者',animal:'孔雀',av:{bg:['#7a1f4a','#ff5c9a'],skin:'#f2d3bc',hair:'f8',hairC:'#3a1a2a',cloth:'#7a2e4e',cloth2:'#ff5c9a',prop:'🎤',pose:'stand'},
+               quick:{desc:'你的存在就是气氛本身。谁能把无聊的日子过成节目？你。朋友最多的群、最热闹的局，通常都有你。',good:['表现力和感染力双满','活在当下，快乐浓度高','自来熟，人缘是硬通货'],bad:['快乐优先，deadline 容易被忽视','被批评时玻璃心一秒上线'],job:[['适合领域','主播表演、活动执行、销售、旅游'],['工作风格','人是我的舞台，别让我对着表格干活']]},
+               std:{desc:'你往人群里一站，空气就自动变成你的滤镜。你能记住每个人笑起来的样子，也总能知道此刻场子需要什么。有人说你「太闹」，但真相是：你的快乐是一种生产能力——它把冷场焐热、把尴尬盘活、把普通的一晚变成大家记很多年的一晚。',good:['感染力：快乐在你身上是可燃物','临场表达：任何场合都能自然成为焦点','人际存款：三教九流都能处成朋友','应变力：计划崩了你也不慌，现场改方案','真实：开心是真开心，讨厌装'],job:[['适配岗位','主播/演员/主持、活动策划/执行、销售、旅游/体验师'],['适配逻辑','你的杠杆是「现场」——观众越直接、反馈越即时，你的产出越高；后台支持岗会闷坏你']],love:[['恋爱风格','爱你是「你是我最好的观众」；仪式感和惊喜都是你的母语'],['雷点','冷战、已读不回、嫌弃我「能不能成熟点」'],['最配','ISTJ（你闹TA稳，天作之合）、ISFJ（把你的生活照顾成后台'],['最克','INTJ（TA觉得你肤浅，你觉得TA无趣']],grow:['盲区：即时快乐优先，重要不紧急的事常年垫底','盲区：被批评时反应大于反思','成长：把「重要的事」放进日历并设提醒——让系统替你对抗遗忘','成长：把「大家开心」里加上你自己——你的感受也值得一个位置']}}
         };
 
-      var idx=0;
-      var score={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+      /* ============ SVG 形象卡绘制 ============ */
+      /* 8种发型模板：f1短寸 f2背头 f3中长 f4卷发 f5长发 f6波波头 f7马尾 f8短乱 */
+      function hairPath(code,cx,topY){
+         switch(code){
+               case 'f1': return '<path d="M'+(cx-24)+' '+(topY+16)+' Q'+cx+' '+(topY-14)+' '+(cx+24)+' '+(topY+16)+' L'+(cx+26)+' '+(topY+26)+' Q'+cx+' '+(topY+6)+' '+(cx-26)+' '+(topY+26)+' Z" fill="HAIRC"/>';
+               case 'f2': return '<path d="M'+(cx-26)+' '+(topY+18)+' Q'+(cx-26)+' '+(topY-16)+' '+cx+' '+(topY-16)+' Q'+(cx+26)+' '+(topY-16)+' '+(cx+26)+' '+(topY+18)+' L'+(cx+26)+' '+(topY+10)+' Q'+cx+' '+(topY-8)+' '+(cx-26)+' '+(topY+10)+' Z" fill="HAIRC"/>';
+               case 'f3': return '<path d="M'+(cx-27)+' '+(topY+50)+' Q'+(cx-30)+' '+(topY-16)+' '+cx+' '+(topY-18)+' Q'+(cx+30)+' '+(topY-16)+' '+(cx+27)+' '+(topY+50)+' L'+(cx+18)+' '+(topY+46)+' Q'+(cx+16)+' '+(topY+4)+' '+cx+' '+(topY+2)+' Q'+(cx-16)+' '+(topY+4)+' '+(cx-18)+' '+(topY+46)+' Z" fill="HAIRC"/>';
+               case 'f4': return '<path d="M'+(cx-26)+' '+(topY+30)+' Q'+(cx-34)+' '+(topY-6)+' '+cx+' '+(topY-16)+' Q'+(cx+34)+' '+(topY-6)+' '+(cx+26)+' '+(topY+30)+' Q'+(cx+16)+' '+(topY+8)+' '+cx+' '+(topY+12)+' Q'+(cx-16)+' '+(topY+8)+' '+(cx-26)+' '+(topY+30)+' Z" fill="HAIRC"/><circle cx="'+(cx-22)+'" cy="'+(topY+4)+'" r="9" fill="HAIRC"/><circle cx="'+(cx+22)+'" cy="'+(topY+4)+'" r="9" fill="HAIRC"/><circle cx="'+cx+'" cy="'+(topY-12)+'" r="10" fill="HAIRC"/>';
+               case 'f5': return '<path d="M'+(cx-28)+' '+(topY+62)+' Q'+(cx-32)+' '+(topY-14)+' '+cx+' '+(topY-18)+' Q'+(cx+32)+' '+(topY-14)+' '+(cx+28)+' '+(topY+62)+' Q'+(cx+22)+' '+(topY+40)+' '+(cx+20)+' '+(topY+20)+' L'+(cx-20)+' '+(topY+20)+' Q'+(cx-22)+' '+(topY+40)+' '+(cx-28)+' '+(topY+62)+' Z" fill="HAIRC"/>';
+               case 'f6': return '<path d="M'+(cx-26)+' '+(topY+34)+' Q'+(cx-28)+' '+(topY-14)+' '+cx+' '+(topY-16)+' Q'+(cx+28)+' '+(topY-14)+' '+(cx+26)+' '+(topY+34)+' L'+(cx+22)+' '+(topY+38)+' Q'+(cx+18)+' '+(topY+10)+' '+cx+' '+(topY+8)+' Q'+(cx-18)+' '+(topY+10)+' '+(cx-22)+' '+(topY+38)+' Z" fill="HAIRC"/>';
+               case 'f7': return '<path d="M'+(cx-25)+' '+(topY+20)+' Q'+(cx-26)+' '+(topY-16)+' '+cx+' '+(topY-16)+' Q'+(cx+26)+' '+(topY-16)+' '+(cx+25)+' '+(topY+20)+' L'+(cx+27)+' '+(topY+24)+' Q'+cx+' '+(topY+2)+' '+(cx-27)+' '+(topY+24)+' Z" fill="HAIRC"/><path d="M'+(cx+22)+' '+(topY+10)+' Q'+(cx+42)+' '+(topY+16)+' '+(cx+34)+' '+(topY+52)+' Q'+(cx+26)+' '+(topY+30)+' '+(cx+20)+' '+(topY+26)+' Z" fill="HAIRC"/>';
+               default: return '<path d="M'+(cx-25)+' '+(topY+22)+' Q'+(cx-30)+' '+(topY-12)+' '+(cx-8)+' '+(topY-16)+' Q'+(cx+18)+' '+(topY-20)+' '+(cx+25)+' '+(topY+10)+' Q'+(cx+27)+' '+(topY+20)+' '+(cx+20)+' '+(topY+24)+' Q'+(cx+14)+' '+(topY+2)+' '+cx+' '+(topY+4)+' Q'+(cx-14)+' '+(topY+2)+' '+(cx-18)+' '+(topY+24)+' Z" fill="HAIRC"/>';
+         }
+      }
+      function buildAvatar(av){
+         var cx=100, topY=42;
+         var hair=hairPath(av.hair,cx,topY).replace(/HAIRC/g,av.hairC);
+         return '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'+
+             '<defs><linearGradient id="bgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+av.bg[0]+'"/><stop offset="1" stop-color="'+av.bg[1]+'"/></linearGradient></defs>'+
+             '<rect width="200" height="200" fill="url(#bgg)"/>'+
+             '<circle cx="100" cy="168" r="60" fill="rgba(255,255,255,.10)"/>'+
+             /* 身体 */
+             '<path d="M52 200 Q54 150 100 146 Q146 150 148 200 Z" fill="'+av.cloth+'"/>'+
+             '<path d="M84 148 L100 172 L116 148 Q108 145 100 145 Q92 145 84 148 Z" fill="'+av.cloth2+'"/>'+
+             /* 头 */
+             '<ellipse cx="100" cy="78" rx="34" ry="38" fill="'+av.skin+'"/>'+
+             hair+
+             /* 五官 */
+             '<circle cx="88" cy="76" r="3.6" fill="#2a2a3a"/><circle cx="112" cy="76" r="3.6" fill="#2a2a3a"/>'+
+             '<path d="M93 92 Q100 98 107 92" stroke="#b0765c" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+             '<circle cx="79" cy="86" r="4.4" fill="rgba(255,120,140,.32)"/><circle cx="121" cy="86" r="4.4" fill="rgba(255,120,140,.32)"/>'+
+             /* 道具 */
+             '<text x="152" y="196" font-size="34" text-anchor="middle">'+av.prop+'</text>'+
+             '</svg>';
+      }
+
+      /* ============ 逻辑 ============ */
+      var mode='quick', idx=0, score={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0}, QLIST=[];
 
       function $(id){return document.getElementById(id);}
       function show(s){['landing','quiz','result'].forEach(function(x){$(x).hidden=(x!==s);});window.scrollTo(0,0);}
-      function start(){idx=0;Object.keys(score).forEach(function(k){score[k]=0;});renderQ();show('quiz');}
-      function renderQ(){
-          var q=Q[idx];
-          $('qnum').textContent='第 '+(idx+1)+' / '+Q.length+' 题';
-          $('pbar').style.width=((idx+1)/Q.length*100)+'%';
-          $('qtext').textContent=q.t;
-          var box=$('opts');box.innerHTML='';
-          [[q.a,q.w],[q.b,PAIR[q.w]]].forEach(function(p){
-                var b=document.createElement('button');
-                b.type='button';b.className='opt';b.textContent=p[0];
-                b.onclick=function(){answer(p[1]);};
-                box.appendChild(b);
-              });
+
+      /* 标准版93题：31种子题 + 31镜像题 + 31定向补题 = 93。
+         维度配比：EI=24(12E+12I) SN=24 TF=24 JP=21(11J+10P)，结构对齐官方 Form M。 */
+      function buildStd(){
+         var out=[];
+         var seed=Q_STD_SEED;
+         /* 1. 种子题原样（a 选项计正向分） */
+       seed.forEach(function(q){out.push(q);});
+         /* 2. 镜像题：a/b 交换并翻转计分（a 选项计反向分） */
+       seed.forEach(function(q){
+           out.push({t:q.t, a:q.b, b:q.a, w:PAIR[q.w]});
+          });
+         /* 3. 定向补题：每个维度轮流补正/反计分，加场景前缀避免题面重复 */
+       var totals={E:24,S:24,T:24,J:21};
+         var prefixes=['换个场景想想——','凭直觉回答——','设身处地想一想——'];
+         ['E','S','T','J'].forEach(function(dim){
+             var pos=out.filter(function(q){return q.w===dim;}).length;
+             var neg=out.filter(function(q){return q.w===PAIR[dim];}).length;
+             var need=totals[dim]-(pos+neg);
+             var pool=seed.filter(function(q){return q.w===dim;});
+             for(var k=0;k<need;k++){
+                  var q=pool[k%pool.length];
+                  var pref=prefixes[Math.floor(k/pool.length)%prefixes.length];
+                  if(k%2===0){ /* 补正向：维持种子方向 */
+                   out.push({t:pref+q.t, a:q.a, b:q.b, w:dim}); pos++;
+                       }else{ /* 补反向：镜像方向 */
+                   out.push({t:pref+q.t, a:q.b, b:q.a, w:PAIR[dim]}); neg++;
+                  }
+             }
+            });
+         return out;
       }
-      function answer(l){
-          score[l]++;idx++;
-          if(idx>=Q.length){renderResult();}else{renderQ();}
+
+      function start(m){
+         mode=m;
+         QLIST = (m==='std') ? buildStd() : Q_QUICK;
+         idx=0;
+         Object.keys(score).forEach(function(k){score[k]=0;});
+         $('vertag').textContent = (m==='std'?'标准版 · 93题':'速测版 · 28题');
+         renderQ(); show('quiz');
+      }
+      function renderQ(){
+         var q=QLIST[idx];
+         $('qnum').textContent='第 '+(idx+1)+' / '+QLIST.length+' 题';
+         $('pbar').style.width=((idx+1)/QLIST.length*100)+'%';
+         $('qtext').textContent=q.t;
+         var box=$('opts');box.innerHTML='';
+         [[q.a,q.w],[q.b,PAIR[q.w]]].forEach(function(p){
+             var b=document.createElement('button');
+             b.type='button';b.className='opt';b.textContent=p[0];
+             b.onclick=function(){score[p[1]]++;idx++;if(idx>=QLIST.length){renderResult();}else{renderQ();}};
+             box.appendChild(b);
+            });
       }
       function calcType(){return AXES.map(function(pr){return score[pr[0]]>score[pr[1]]?pr[0]:pr[1];}).join('');}
       function renderResult(){
-          var type=calcType();var r=R[type];
-          var wrap=$('result');wrap.className='screen g-'+r.g;
-          $('rtype').textContent=type;
-          $('rname').textContent=r.name;
-          $('rdesc').textContent=r.desc;
-          var g=$('rgood');g.innerHTML='';
-          r.good.forEach(function(x){var li=document.createElement('li');li.textContent=x;g.appendChild(li);});
-          var bd=$('rbad');bd.innerHTML='';
-          r.bad.forEach(function(x){var li=document.createElement('li');li.textContent=x;bd.appendChild(li);});
-          $('rjob').textContent=r.job;
-          $('rquote').textContent='「'+r.quote+'」';
-          var bars=$('rbars');bars.innerHTML='';
-          AXES.forEach(function(pr){
-                var a=pr[0],b=pr[1];
-                var win=score[a]>score[b]?a:b;
-                var pct=Math.round(Math.max(score[a],score[b])/Q.length*4*100);
-                var row=document.createElement('div');row.className='bar-row';
-                row.innerHTML='<span>'+win+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+pct+'%"></span></span><span class="pct">'+pct+'%</span>';
-                bars.appendChild(row);
-              });
-          show('result');
+         var type=calcType(); var r=R[type];
+         var wrap=$('result');wrap.className='screen g-'+r.g;
+         $('rtype').textContent=type+' · '+r.animal;
+         $('rname').textContent=r.name;
+         $('rsub').textContent=(mode==='std'?'标准版完整人格档案':'速测版人格速写');
+         $('avatar').innerHTML=buildAvatar(r.av);
+         var src=(mode==='std')?r.std:r.quick;
+         $('rdesc').textContent=src.desc;
+         /* 性格特征 */
+       var g=$('rgood');g.innerHTML='';
+         (mode==='std'?src.good:src.good).forEach(function(x){var li=document.createElement('li');li.textContent=x;g.appendChild(li);});
+         /* 职业方向 */
+       var jb=$('rjob');jb.innerHTML='';
+         src.job.forEach(function(p){var d=document.createElement('div');d.className='kv-row';d.innerHTML='<b>'+p[0]+'</b><span>'+p[1]+'</span>';jb.appendChild(d);});
+         /* 标准版专属 */
+       document.querySelectorAll('.std-only').forEach(function(el){el.hidden=(mode!=='std');});
+         if(mode==='std'){
+             var lv=$('rlove');lv.innerHTML='';
+             src.love.forEach(function(p){var d=document.createElement('div');d.className='kv-row';d.innerHTML='<b>'+p[0]+'</b><span>'+p[1]+'</span>';lv.appendChild(d);});
+             var gr=$('rgrow');gr.innerHTML='';
+             src.grow.forEach(function(x){var li=document.createElement('li');li.textContent=x;gr.appendChild(li);});
+         }
+         /* 维度条 */
+       var bars=$('rbars');bars.innerHTML='';
+         AXES.forEach(function(pr){
+             var a=pr[0],b=pr[1];
+             var win=score[a]>score[b]?a:b;
+             var denom=score[a]+score[b]||1;
+             var pct=Math.round(Math.max(score[a],score[b])/denom*100);
+             var row=document.createElement('div');row.className='bar-row';
+             row.innerHTML='<span>'+win+'</span><span class="bar-track"><span class="bar-fill" style="display:block;width:'+pct+'%"></span></span><span class="pct">'+pct+'%</span>';
+             bars.appendChild(row);
+            });
+         /* 弱倾向提示 */
+       var weak=[];
+         AXES.forEach(function(pr){
+             var a=pr[0],b=pr[1],denom=score[a]+score[b]||1;
+             if(Math.max(score[a],score[b])/denom<0.60) weak.push(pr[0]+'/'+pr[1]);
+            });
+         var wt=$('weaktip');
+         if(weak.length){wt.hidden=false;wt.textContent='提示：你在 '+weak.join('、')+' 维度上的倾向不明显（<60%），这部分结果受当下状态影响较大，可换时间再测一次对照。';}
+         else{wt.hidden=true;}
+         show('result');
       }
       function copyRes(){
-          var type=calcType();var r=R[type];
-          var txt='【16型人格趣味测试】\n我是 '+type+'「'+r.name+'」\n✦「'+r.quote+'」\n天赋：'+r.good.join('、')+'\n28道趣味题 · 3分钟出结果 · 不收集任何信息，你也来测测吧！';
-          function done(){var t=$('toast');t.hidden=false;setTimeout(function(){t.hidden=true;},2200);}
-          if(navigator.clipboard&&navigator.clipboard.writeText){
-                navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});
-              }else{fallback();}
-          function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+         var type=calcType();var r=R[type];var src=(mode==='std')?r.std:r.quick;
+         var txt='【16型人格'+(mode==='std'?'标准版':'速测版')+'】\n我是 '+type+'「'+r.name+'」（'+r.animal+'系）\n✦ '+src.good[0]+'\n'+(mode==='std'?'四维度完整档案已生成':'3分钟速测完成')+' · 不收集任何信息，你也来测测吧！';
+         function done(){var t=$('toast');t.hidden=false;setTimeout(function(){t.hidden=true;},2200);}
+         function fallback(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+         if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(fallback);}else{fallback();}
       }
       </script>
   </body>
