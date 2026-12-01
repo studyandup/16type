@@ -178,8 +178,8 @@
                                                           </div>
                                                                 <div class="sect std-only"><h3>◆ 感情特征</h3><div class="kv" id="rlove"></div></div>
                                                                       <div class="sect std-only"><h3>◆ 优势与盲区 · 成长建议</h3><ul id="rgrow"></ul></div>
-                                                                            <button class="btn btn-main" onclick="copyRes()">复制结果文案 📋</button>
-                                                                                  <button class="btn btn-ghost" onclick="showTypes()">浏览其他15型人格 📖</button>
+                                                                            <button class="btn btn-main" onclick="savePoster()">保存结果海报 🖼️</button>
+                                                                                  <button class="btn btn-ghost" onclick="copyRes()">复制结果文案 📋</button>
                                                                                         <button class="btn btn-ghost" onclick="location.reload()">重新测评 ↺</button>
               </div>
                   <p class="disclaim">截图发给朋友，看看TA是不是你的天选类型～<br>原创测评工具 · 结果仅供自我探索参考</p>
@@ -633,6 +633,137 @@
          $('weaktip').hidden=true;
          show('result');
       }
+      /* ============ 结果海报生成 ============
+         纯 Canvas 绘制，零外部依赖。输出 750×1334（小红书竖图比例 3:5）。
+         内容：渐变头部 + 类型代号 + 昵称 + 官方插画 + 四维度条 + 一句金句 + 底部水印 */
+      function savePoster(){
+         var type=calcType();
+         if(type.indexOf('x')>=0){
+             var first=[];
+             QLIST.forEach(function(q){
+                  if(q.w==='E'||q.w==='I') first[0]=first[0]||q.w;
+                  if(q.w==='S'||q.w==='N') first[1]=first[1]||q.w;
+                  if(q.w==='T'||q.w==='F') first[2]=first[2]||q.w;
+                  if(q.w==='J'||q.w==='P') first[3]=first[3]||q.w;
+                 });
+             type=AXES.map(function(pr,i){return score[pr[0]]>score[pr[1]]?pr[0]:(score[pr[1]]>score[pr[0]]?pr[1]:first[i]);}).join('');
+         }
+         var r=R[type], src=(mode==='std')?r.std:r.quick;
+         var W=750,H=1334;
+         var cv=document.createElement('canvas');
+         cv.width=W;cv.height=H;
+         var x=cv.getContext('2d');
+         var C={NT:['#7c5cff','#b892ff'],NF:['#0aa77d','#7bd8be'],SJ:['#2f7cff','#8ab8ff'],SP:['#ff9f1c','#ffd08a']}[r.g];
+         /* 背景 */
+       var g=x.createLinearGradient(0,0,W,H);
+         g.addColorStop(0,'#fff7f2');g.addColorStop(.55,'#ffecf0');g.addColorStop(1,'#f3ecff');
+         x.fillStyle=g;x.fillRect(0,0,W,H);
+         /* 顶部圆形装饰 */
+       x.globalAlpha=.35;x.fillStyle=C[1];
+         x.beginPath();x.arc(W-70,90,150,0,Math.PI*2);x.fill();
+         x.beginPath();x.arc(60,H-160,120,0,Math.PI*2);x.fill();
+         x.globalAlpha=1;
+         /* 头部渐变卡 */
+       var hg=x.createLinearGradient(40,40,W-40,330);
+         hg.addColorStop(0,C[0]);hg.addColorStop(1,C[1]);
+         roundRect(x,40,40,W-80,290,36);x.fillStyle=hg;x.fill();
+         /* 类型代号 */
+       x.fillStyle='rgba(255,255,255,.92)';x.font='700 30px -apple-system,"PingFang SC",sans-serif';x.textAlign='center';
+         x.fillText(type+' · '+r.animal, W/2, 118);
+         /* 昵称 */
+       x.fillStyle='#fff';x.font='800 68px -apple-system,"PingFang SC",sans-serif';
+         x.fillText(r.name, W/2, 208);
+         /* 副标题 */
+       x.fillStyle='rgba(255,255,255,.85)';x.font='400 24px -apple-system,"PingFang SC",sans-serif';
+         x.fillText((mode==='std'?'标准版 · 93题完整档案':'速测版 · 28题'), W/2, 262);
+         /* 插画（白色圆角底板） */
+       var img=new Image();
+         img.onload=function(){
+             var iw=520, ih=Math.round(iw*img.height/img.width);
+             if(ih>300){ih=300;iw=Math.round(ih*img.width/img.height);}
+             var ix=(W-iw)/2, iy=350;
+             roundRect(x,ix-16,iy-16,iw+32,ih+32,24);x.fillStyle='#fff';x.fill();
+             x.drawImage(img,ix,iy,iw,ih);
+             drawRest(ix,iy,ih);
+            };
+         img.onerror=function(){drawRest(W/2-100,350,180);};
+         /* 无插画/插画加载后绘制后段 */
+       function drawRest(ix,iy,ih){
+           var y=iy+ih+80;
+           /* 四维度条 */
+          x.textAlign='left';
+           AXES.forEach(function(pr,i){
+                var a=pr[0],b=pr[1];
+                var win=score[a]>score[b]?a:(score[b]>score[a]?b:'X');
+                var den=score[a]+score[b]||1;
+                var pct=Math.round(Math.max(score[a],score[b])/den*100);
+                var by=y+i*74;
+                x.fillStyle='#7a6a8e';x.font='700 26px -apple-system,"PingFang SC",sans-serif';
+                x.fillText(win,W*0.09,by+8);
+                /* 轨道 */
+                           roundRect(x,W*0.19,by-14,W*0.62,20,10);x.fillStyle='#f0e6f6';x.fill();
+                /* 填充 */
+                           var bg2=x.createLinearGradient(W*0.19,0,W*0.81,0);
+                bg2.addColorStop(0,C[0]);bg2.addColorStop(1,C[1]);
+                roundRect(x,W*0.19,by-14,W*0.62*pct/100,20,10);x.fillStyle=bg2;x.fill();
+                x.fillStyle='#3a3a4e';x.font='700 24px -apple-system,"PingFang SC",sans-serif';x.textAlign='right';
+                x.fillText(pct+'%',W*0.91,by+8);x.textAlign='left';
+               });
+           /* 金句（自动换行） */
+          var qy=y+4*74+30;
+           x.fillStyle='#8a6a9e';x.font='700 28px -apple-system,"PingFang SC",sans-serif';x.textAlign='center';
+           var quote='「'+src.good[0]+'」';
+           wrapText(x,quote,W/2,qy,W*0.84,44);
+           /* 底部水印 */
+          x.fillStyle='#b0a8ba';x.font='400 22px -apple-system,"PingFang SC",sans-serif';x.textAlign='center';
+           x.fillText('16型人格测评 · 不收集任何信息', W/2, H-96);
+           x.fillStyle='#c8bdd2';x.font='400 20px -apple-system,"PingFang SC",sans-serif';
+           x.fillText('结果仅供自我探索参考', W/2, H-62);
+           /* 导出下载 */
+          try{
+               var url=cv.toDataURL('image/png');
+               var a=document.createElement('a');
+               a.href=url;a.download='16型人格-'+type+'-'+r.name+'.png';
+               document.body.appendChild(a);a.click();a.remove();
+               toast('海报已保存，去相册看看 🖼️');
+              }catch(e){
+               /* 移动端可能不支持 download，改为新窗口打开长按保存 */
+            var w=window.open('','_blank');
+               if(w){w.document.write('<img src="'+cv.toDataURL('image/png')+'" style="width:100%">');}
+               else{toast('请长按图片保存');}
+          }
+       }
+         /* 加载官方插画（base64） */
+       if(SVG16P&&SVG16P[type]){img.src='data:image/svg+xml;base64,'+SVG16P[type];}
+         else{drawRest(W/2-100,350,180);}
+
+       function toast(msg){
+           var t=$('toast');t.textContent=msg;t.hidden=false;
+           setTimeout(function(){t.hidden=true;},2600);
+       }
+         /* 圆角矩形 */
+       function roundRect(ctx,px,py,pw,ph,rad){
+           ctx.beginPath();
+           ctx.moveTo(px+rad,py);
+           ctx.lineTo(px+pw-rad,py);ctx.quadraticCurveTo(px+pw,py,px+pw,py+rad);
+           ctx.lineTo(px+pw,py+ph-rad);ctx.quadraticCurveTo(px+pw,py+ph,px+pw-rad,py+ph);
+           ctx.lineTo(px+rad,py+ph);ctx.quadraticCurveTo(px,py+ph,px,py+ph-rad);
+           ctx.lineTo(px,py+rad);ctx.quadraticCurveTo(px,py,px+rad,py);
+           ctx.closePath();
+       }
+         /* 自动换行文字 */
+       function wrapText(ctx,text,cx,cy,maxW,lh){
+           var line='',lines=[];
+           for(var i=0;i<text.length;i++){
+                var test=line+text[i];
+                if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=text[i];}
+                else{line=test;}
+           }
+           if(line)lines.push(line);
+           lines.forEach(function(l,i){ctx.fillText(l,cx,cy+i*lh);});
+       }
+      }
+
       function copyRes(){
          var type=calcType();
          /* 平票时与渲染同口径的归型 */
