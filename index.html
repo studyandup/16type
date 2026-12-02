@@ -110,7 +110,7 @@
                                           .lk-cell.a2 .lk-dot{background:#55c08d}
                                           .lk-cell.a3 .lk-dot{background:#2fa46f}
                                           /* 选中：圆点放大+光圈，文字加深 */
-                                          .lk-cell.sel .lk-dot{transform:scale(1.18);box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(255,92,122,.45)}
+                                          .lk-cell.sel .lk-dot{transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 0 5.5px rgba(255,92,122,.45)}
                                           .lk-cell.sel .lk-txt{color:#3a3a4e;font-weight:800}
                                           /* 选中文字改成对应色 */
                                           .lk-cell.d3.sel .lk-txt,.lk-cell.d2.sel .lk-txt,.lk-cell.d1.sel .lk-txt{color:#c0392b}
@@ -436,6 +436,8 @@
                                                                $('vertag').textContent='16型人格测评 · 60题';
                                                                renderQ(); show('quiz');
                                             }
+                                            var LOCK_MS = 200;        // 点击反馈时长（毫秒）
+                                            var qLocked = false;      // 反馈期间锁定，防连点跳题
                                             var LIKERT=[
                                                                {v:-3, cls:'d3', short:'很不同意'},
                                                                {v:-2, cls:'d2', short:'不同意'},
@@ -452,21 +454,36 @@
                                                                $('qtext').textContent=q.t;
                                                                var box=$('opts');box.innerHTML='';box.className='opts lk-row';
                                                                $('prevbtn').disabled=(idx===0);
+                                                               qLocked=false;
                                                                var chose=answers[idx];
                                                                LIKERT.forEach(function(lk){
                                                                                      var b=document.createElement('button');
                                                                                      b.type='button';
                                                                                      b.className='lk-cell '+lk.cls+(chose===lk.v?' sel':'');
+                                                                                     b.setAttribute('data-v', String(lk.v));
                                                                                      b.innerHTML='<span class="lk-dot"></span><span class="lk-txt">'+lk.short+'</span>';
                                                                                      b.onclick=function(){
-                                                                                                              answers[idx]=lk.v;
-                                                                                                              idx++;
-                                                                                                              if(idx>=QLIST.length){renderResult();}else{renderQ();}
-                                                                                                           };
+                                                                                                                          if(qLocked) return;      // 反馈期间忽略连点
+                                                                                                                          qLocked=true;
+                                                                                                                          answers[idx]=lk.v;
+                                                                                                                          /* ① 立刻标出选中态（圆点变实心 + 放大 1.12） */
+                                                                                                                          var all=box.querySelectorAll('.lk-cell');
+                                                                                                                          for(var i=0;i<all.length;i++){
+                                                                                                                                all[i].classList.remove('sel');
+                                                                                                                                if(all[i]===b) all[i].classList.add('sel');
+                                                                                                                             }
+                                                                                                                          /* ② 200ms 后跳下一题 */
+                                                                                                                          setTimeout(function(){
+                                                                                                                                       qLocked=false;
+                                                                                                                                       idx++;
+                                                                                                                                       if(idx>=QLIST.length){renderResult();}else{renderQ();}
+                                                                                                                                    }, LOCK_MS);
+                                                                                                                       };
                                                                                      box.appendChild(b);
                                                                                   });
                                             }
                                             function prevQ(){
+                                                               if(qLocked) return;
                                                                if(idx<=0) return;
                                                                idx--;
                                                                renderQ();
